@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'ua.geocat.field'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ua.geocat.field'
+        minSdk 26
+        targetSdk 34
+        versionCode 16
+        versionName '0.16'
+    }
+    sourceSets.main.assets.srcDir 'build/generated/geocat'
+}
+tasks.register('bundlePlan', Copy) {
+    from rootProject.file('index.html')
+    into layout.buildDirectory.dir('generated/geocat')
+}
+preBuild.dependsOn tasks.named('bundlePlan')

@@ -1,0 +1,1424 @@
+<!doctype html><html lang=uk><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GeoCat · Інструменти</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e7e9;color:#191b1e;font:15px Arial,sans-serif}main{max-width:402px;height:min(100dvh,860px);margin:auto;background:white;display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:520px){body{display:grid;place-items:center;min-height:100dvh}main{width:398px;height:min(94dvh,850px);border-radius:24px;box-shadow:0 10px 50px #0001}}
+header,section,footer,button,.row{display:flex;align-items:center;gap:10px}header{padding:18px 20px;border-bottom:1px solid #eee;font-size:23px;letter-spacing:-1px;font-weight:700}small,footer{color:#696e73;font-size:12px;letter-spacing:0;font-weight:400}header small{margin-left:auto;font:12px monospace}article{padding:0 20px;overflow:auto;flex:1}section{justify-content:space-between;margin:24px 0}h1{font-size:21px;letter-spacing:-.6px;margin:0}button,input{font:inherit;color:inherit}button{background:white;border:none;cursor:pointer;padding:10px;border-radius:9px;justify-content:center;font-weight:500}button:active{opacity:.65}.dark{background:#1c1e21;color:white;padding:12px 15px;font-size:14px}svg{flex:none}#empty{text-align:center;margin-top:min(17vh,140px)}h2{font-size:18px;letter-spacing:-.4px;margin:18px 0 8px}p{color:#696e73;font-size:14px;line-height:1.55;margin:0 0 20px}.row{padding:17px 2px;border-bottom:1px solid #eee;text-align:left;width:100%;border-radius:0}.row span{flex:1}.row small{display:block;margin-top:5px}span,b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer{padding:15px 20px;border-top:1px solid #eee;justify-content:space-between}dialog{border:0;border-radius:18px;padding:22px;width:min(345px,92vw)}dialog::backdrop{background:#10131655}input{padding:13px;width:100%;border:1px solid #aaa;border-radius:8px;margin:16px 0}form section{margin:0}#view{display:flex;flex-direction:column;flex:1;min-height:0}nav{display:flex;align-items:center;padding:8px;border-bottom:1px solid #eee;gap:6px}nav b{flex:1}canvas{width:100%;height:100%;position:absolute;touch-action:none}aside{position:relative;flex:1}#fit{position:absolute;bottom:16px;right:16px;border:1px solid #ddd;box-shadow:0 2px 6px #0001}#upload{margin:auto;text-align:center;padding:20px}#upload button{margin:auto}#notice{background:#fff4db;padding:8px;font-size:13px}[hidden]{display:none!important}
+html{color-scheme:light}button,input,dialog{color:#141414;background:white;-webkit-text-fill-color:currentColor}button.dark,button[aria-pressed=true]{background:#191919;color:white}button:active{opacity:.9}nav button{font-size:13px;padding:10px 8px}nav{gap:4px}#card{position:absolute;left:10px;top:10px;padding:12px;border:1px solid #ccc;border-radius:10px;background:#fff;box-shadow:0 3px 12px #0001;max-width:90%;font-size:14px}#card div{display:flex;align-items:center;justify-content:space-between;gap:10px}#card button{padding:5px 8px;background:#f2f3f4}#coords{display:block;font:13px/1.6 monospace;white-space:pre;margin:6px 0}#filters{max-height:80dvh}label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}label input{width:20px;height:20px;margin:0;accent-color:black}label small{margin-left:auto}#info{white-space:pre;overflow:hidden}#fit{bottom:8px}#groups{max-height:42dvh;overflow:auto}#filters section{margin:12px 0 0}#modal button{min-height:44px}#modal button:not(.dark){border:1px solid #ddd}
+#cadBtn{font:bold 14px Arial;border:1px solid #ccc;padding:9px 15px}#cadBar{border-top:1px solid #ddd;padding:10px 12px max(10px,env(safe-area-inset-bottom))}#tools,#chips,#colors{display:flex;gap:7px;align-items:center}#chips,#colors{flex-wrap:wrap;margin-bottom:14px}#colors{margin-top:18px}#tools button,#tools select,#chips button,#colors button{height:42px;border:1px solid #ddd;border-radius:9px}#tool{min-width:0;flex:1;font:14px Arial;background:white;color:black;padding:0 5px}#paint,#undoBtn{width:42px;font-size:23px}#finish{padding:8px 10px}button:disabled{opacity:.37;cursor:default}#hint{font-size:13px;line-height:17px;min-height:34px;padding-top:6px;color:#42474a;overflow-wrap:anywhere}#paint i,#colors i{display:block;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px #0002}#colors button{width:44px}#colors button.chosen{border:2px solid black}#editTitle{overflow-wrap:anywhere}#codeBtn{width:100%;margin:8px 0;text-align:left;justify-content:space-between;min-height:36px;overflow-wrap:anywhere}#choices{max-height:45dvh;overflow:auto}#choices button{width:100%;justify-content:space-between;border-bottom:1px solid #eee;min-height:44px}#info{padding:10px 15px}#card{max-height:95%;overflow:auto}#plot{min-height:0}header{padding:13px 18px}#project{font-size:14px}#near button{overflow-wrap:anywhere}#card{font-size:13px;padding:8px;max-width:70%;top:6px;left:6px}#card #pid{max-width:154px;font-weight:bold;overflow:hidden;display:block;text-overflow:ellipsis;white-space:nowrap;text-align:left}#coords{font:12px/1.42 monospace;margin:4px}#card #codeBtn{min-height:30px;margin:4px 0}#codeForm input{margin:4px 0 8px;padding:10px}#codeForm label{border:0;font-size:13px;padding:7px 0 2px}#chips{max-height:105px;overflow:auto}#radiusRow{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:14px}#radiusM{flex:1;width:0;margin:0;padding:9px}#redoBtn,#undoBtn,#paint{font-size:22px;width:37px;padding:0}#tools{gap:4px}#finish{padding:5px}#tool{padding:0;font-size:13px}#hint{padding-top:7px;min-height:40px}#cadBar{padding-inline:8px}#filters label{padding:9px 0}#tools option{font-size:16px}
+#inspect{position:absolute;left:9px;bottom:9px;width:min(286px,calc(100% - 66px));padding:8px 10px;background:#fff;box-shadow:0 2px 12px #0002;border:1px solid #ddd;border-radius:12px;font-size:13px;z-index:1}#inspect.high{top:9px;bottom:auto}.detail{display:flex;align-items:center;justify-content:space-between;gap:4px}.detail button{padding:8px;background:#f3f4f5;min-height:34px}.detail b{flex:1}#summaryCAD{margin:5px 0 9px;line-height:1.4;max-height:55px;overflow:auto}#removeObj{background:#fff0ef;color:#b41e19}#yesDelete{background:#bd241e;color:white}#swatches{display:flex;flex-wrap:wrap;gap:9px}#swatches button{width:34px;height:34px;border:4px solid white;box-shadow:0 0 0 1px #ddd;border-radius:50%}#swatches button.chosen{box-shadow:0 0 0 2px black}#anchors{max-height:27dvh;overflow:auto}#anchors select{width:55%;font:14px Arial;padding:8px;background:white;color:black;border:1px solid #ccc;border-radius:7px}#anchors label{justify-content:space-between}#shapeForm section,#confirmBox section{margin:15px 0 0}#errorCAD{color:#ad1919;margin:8px 0}#showCadAgain{padding:7px 12px;margin:0 auto}#shapeForm{max-height:85dvh}#areaBox,#quickArea{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 0;font-size:13px}#areaBox select,#quickArea select{border:1px solid #ddd;padding:7px;background:white;border-radius:7px;color:black}#cutNext{font-size:12px;padding:6px}#inspect{max-height:90%;overflow:auto}#gradePanel{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:14px;gap:8px}#gradeUnit{background:white;color:black;padding:7px;border:1px solid #ddd;border-radius:7px;font:14px Arial}#gradeValue{overflow-wrap:anywhere}#lab,#layoutLab{width:min(376px,96vw);max-height:90dvh;padding:17px}#lab select,#layoutLab select,#shapeForm select{max-width:100%;min-width:0;border:1px solid #ddd;padding:10px;color:#171717;background:white;border-radius:7px;font:14px Arial}#lab select{width:100%}#lab label,#layoutLab label{justify-content:space-between;gap:5px}#lab label select{width:67%}.tabs,.top{display:flex;align-items:center;justify-content:space-between;gap:4px}.tabs{margin:10px 0 16px;border-bottom:1px solid #ddd}.tabs button{font-size:13px;padding:10px 7px}#lab p,#layoutLab p{margin:12px 0;font-size:13px}#resultLab{white-space:pre-line;color:black!important;font-variant-numeric:tabular-nums}#exampleLab{font-size:11px;overflow:auto;background:#f4f5f5;padding:9px}#lab .row{text-align:left}#stylesLab{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}#stylesLab select{flex:1;min-width:89px}#anchors button{padding:6px;background:#eee}#anchors select{width:45%}#compassLab{pointer-events:none;position:absolute;right:10px;top:10px;text-align:center;font:12px Arial}#barLab{position:absolute;pointer-events:none;bottom:9px;left:14px;font:11px Arial;text-align:center;border:1px solid black;border-top:0;background:#fffd}#inspect{z-index:3}#labBtn{background:#eee;font-weight:bold}#layerListBox label{justify-content:flex-start;overflow-wrap:anywhere}#layerListBox input{flex:none}nav{flex-wrap:wrap;gap:2px}nav b{flex-basis:100%;order:-1;padding-left:9px}nav button{font-size:12px;padding:8px 6px}#pickMsg{position:absolute;bottom:7px;left:8px;right:60px;background:white;display:flex;justify-content:space-between;align-items:center;padding:6px;border:1px solid #ccc;z-index:5}#mapHint{font-size:13px}#card label{padding:3px;justify-content:space-between}#ptLayer{max-width:116px;padding:5px}#paper p,#axesBox p{margin:10px 0}#mini{width:100%;height:auto;max-height:48dvh;touch-action:none;background:#fafafa}#axesBox button{margin-top:8px}#summaryCAD{max-height:92px}#parsed{white-space:pre;overflow:auto;font-size:11px;line-height:1.6;background:#f2f3f4;padding:6px}#layoutLab label{padding:3px}#layoutLab select{padding:6px}#layoutLab{max-height:94dvh}#paper{width:min(94vw,385px);padding:14px;max-height:95dvh;overflow:auto}#mini{position:static;display:block;inset:auto;width:min(100%,40dvh);height:auto;aspect-ratio:8/9;max-height:none;margin:6px auto;cursor:crosshair;touch-action:none}#paper .top button{flex-shrink:0}#paper p{font-size:13px}#paper .top button:not(.dark){background:#f2f3f4}#sheetScale{max-width:48%}#pdfNote{min-height:32px}#pdfSave{touch-action:manipulation}#pdfNote a{color:#075595;font-size:13px;padding:7px;text-decoration:underline}#paper label{padding:6px}#paper .top{flex-wrap:wrap}#penRow{display:flex;align-items:center;gap:7px;margin-top:6px}#penRow select{background:white;color:#171717;border:1px solid #ddd;padding:7px;border-radius:8px;min-width:0;flex:1;font-size:13px}#penRow #penStyle{flex:1.5}#card #trashPoint{background:#ffe9e8;color:#c1211d;width:36px;height:36px;padding:8px;margin:6px auto 0 0}#eraseYes{background:#bb2220;color:white}#eraseDetail{margin:14px 0}#eraseTitle{overflow-wrap:anywhere}#eraseDialog section{margin:0}#card select{color:#171717;background:white}#tools{flex-wrap:wrap}#tools #tool{min-width:110px}#cadBar{max-height:46dvh;overflow:auto}#azBox{display:block;margin:6px 0}#azBox label{display:block}#azVal{margin:5px 0;padding:8px;width:100%}#card #trashPoint{margin-left:0;margin-right:auto}header{gap:7px;padding:12px 14px}#terrainBtn,#cadBtn{font:bold 14px Arial;padding:9px 12px;border:1px solid #ddd}#terrain{flex:1;min-height:0;display:flex;flex-direction:column}#stage3{position:relative;min-height:0;flex:1;background:#fbfbfb;overflow:hidden}#land3{inset:0;width:100%;height:100%;touch-action:none}#stage3>*:not(button){pointer-events:none}#stage3 #land3{pointer-events:auto}
+.trRow{display:flex;align-items:center;gap:5px;margin:5px 0}
+.trRow button,.trRow select,#fit3{font:13px Arial;padding:9px 5px;flex:1;border:1px solid #dedfe0;white-space:nowrap;background:white;color:#17191d;min-height:38px;border-radius:9px}
+.trRow button[aria-pressed=true],.trRow button.dark{background:#212428;color:white;border-color:#212428}
+.trHead{padding:5px 10px;margin:0;border-bottom:1px solid #eee}.trHead button{flex:none;padding-inline:10px}.trHead b{flex:1;font-size:14px}#leave3{font-size:18px;border:0}
+#trFoot{padding:4px 10px max(10px,env(safe-area-inset-bottom));border-top:1px solid #ddd}#stat3{font-size:13px;font-weight:600;line-height:1.45;margin:8px 1px 2px}#hint3{font-size:12px;color:#545b62;line-height:1.45;min-height:34px}
+#tip3,#key3,#fit3{position:absolute;border-radius:8px;background:#fffffff5;box-shadow:0 1px 6px #0001;font:12px Arial}
+#tip3{top:9px;left:9px;max-width:75%;padding:9px;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
+#key3{bottom:10px;left:10px;right:62px;padding:8px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}#key3 i{height:9px;flex:1;border-radius:3px}
+#fit3{right:10px;bottom:9px;width:40px;font-size:23px;padding:4px}
+#box3{position:absolute;border:1px dashed #151c24;background:#323c4614}
+#settings3,#report3{max-height:90dvh;padding:18px}#settings3 p,#report3 p{margin:12px 0;white-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+#settings3 label{font-size:13px;justify-content:space-between;padding:9px 0}#settings3 select,#limit3{background:white;color:black;border:1px solid #ddd;border-radius:6px;width:43%;font-size:13px;margin:0;padding:8px}#groups3{max-height:29dvh;overflow:auto}#groups3 label{justify-content:flex-start}#groups3 input{accent-color:#222}#apply3{width:100%}
+@media(max-width:370px){header small{font-size:10px}#cadBtn,#terrainBtn{padding:8px}header{font-size:20px;gap:4px}.trRow button,.trRow select{font-size:12px;padding-inline:4px}}
+@media(max-height:470px){#terrain{display:grid;grid-template-columns:1fr 265px;grid-template-rows:auto 1fr}.trHead{grid-column:span 2}#trFoot{overflow:auto}.trRow button{font-size:11px}}#cad14{max-height:23dvh;overflow:auto}#cad14 label{justify-content:flex-start;gap:9px}#cad14 input{width:19px;accent-color:black}#opts14 summary{padding:12px 0;font-weight:bold;cursor:pointer}#measure14{margin-top:6px}#measure14 select{flex:1;margin:0;font-size:13px;padding:6px}#measure14 button{flex:0 0 auto;padding:5px}#themes{display:flex;border-radius:13px;padding:3px;background:#f2f3f4}#themes button{padding:9px;background:transparent;color:#696e73}#themes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#themes [aria-pressed=true]{background:white;color:#141414;box-shadow:0 1px 5px #0002}main:has(#home[hidden]) #themes{display:none}#home:not([hidden]){display:flex;flex-direction:column}#home>*{flex-shrink:0}#restore15{margin-top:auto;padding:17px 0;font-size:14px;color:#545b62}#list{padding-bottom:15px}
+</style><style id="night15" media="not all">
+*{box-sizing:border-box}body{margin:0;background:#070809;color:#f0f2f4;font:15px Arial,sans-serif}main{max-width:402px;height:min(100dvh,860px);margin:auto;background:#121416;display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:520px){body{display:grid;place-items:center;min-height:100dvh}main{width:398px;height:min(94dvh,850px);border-radius:24px;box-shadow:0 10px 50px #0001}}
+header,section,footer,button,.row{display:flex;align-items:center;gap:10px}header{padding:18px 20px;border-bottom:1px solid #303337;font-size:23px;letter-spacing:-1px;font-weight:700}small,footer{color:#b8bec5;font-size:12px;letter-spacing:0;font-weight:400}header small{margin-left:auto;font:12px monospace}article{padding:0 20px;overflow:auto;flex:1}section{justify-content:space-between;margin:24px 0}h1{font-size:21px;letter-spacing:-.6px;margin:0}button,input{font:inherit;color:inherit}button{background:#121416;border:none;cursor:pointer;padding:10px;border-radius:9px;justify-content:center;font-weight:500}button:active{opacity:.65}.dark{background:#f0f2f4;color:#121416;padding:12px 15px;font-size:14px}svg{flex:none}#empty{text-align:center;margin-top:min(17vh,140px)}h2{font-size:18px;letter-spacing:-.4px;margin:18px 0 8px}p{color:#b8bec5;font-size:14px;line-height:1.55;margin:0 0 20px}.row{padding:17px 2px;border-bottom:1px solid #303337;text-align:left;width:100%;border-radius:0}.row span{flex:1}.row small{display:block;margin-top:5px}span,b{overflow:hidden;text-overflow:ellipsis;#121416-space:nowrap}footer{padding:15px 20px;border-top:1px solid #303337;justify-content:space-between}dialog{border:0;border-radius:18px;padding:22px;width:min(345px,92vw)}dialog::backdrop{background:#10131655}input{padding:13px;width:100%;border:1px solid #767c84;border-radius:8px;margin:16px 0}form section{margin:0}#view{display:flex;flex-direction:column;flex:1;min-height:0}nav{display:flex;align-items:center;padding:8px;border-bottom:1px solid #303337;gap:6px}nav b{flex:1}canvas{width:100%;height:100%;position:absolute;touch-action:none}aside{position:relative;flex:1}#fit{position:absolute;bottom:16px;right:16px;border:1px solid #393c40;box-shadow:0 2px 6px #0001}#upload{margin:auto;text-align:center;padding:20px}#upload button{margin:auto}#notice{background:#503a18;padding:8px;font-size:13px}[hidden]{display:none!important}
+html{color-scheme:light}button,input,dialog{color:#f0f2f4;background:#121416;-webkit-text-fill-color:currentColor}button.dark,button[aria-pressed=true]{background:#f0f2f4;color:#121416}button:active{opacity:.9}nav button{font-size:13px;padding:10px 8px}nav{gap:4px}#card{position:absolute;left:10px;top:10px;padding:12px;border:1px solid #484c50;border-radius:10px;background:#121416;box-shadow:0 3px 12px #0001;max-width:90%;font-size:14px}#card div{display:flex;align-items:center;justify-content:space-between;gap:10px}#card button{padding:5px 8px;background:#24272b}#coords{display:block;font:13px/1.6 monospace;#121416-space:pre;margin:6px 0}#filters{max-height:80dvh}label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #303337}label input{width:20px;height:20px;margin:0;accent-color:black}label small{margin-left:auto}#info{#121416-space:pre;overflow:hidden}#fit{bottom:8px}#groups{max-height:42dvh;overflow:auto}#filters section{margin:12px 0 0}#modal button{min-height:44px}#modal button:not(.dark){border:1px solid #393c40}
+#cadBtn{font:bold 14px Arial;border:1px solid #484c50;padding:9px 15px}#cadBar{border-top:1px solid #393c40;padding:10px 12px max(10px,env(safe-area-inset-bottom))}#tools,#chips,#colors{display:flex;gap:7px;align-items:center}#chips,#colors{flex-wrap:wrap;margin-bottom:14px}#colors{margin-top:18px}#tools button,#tools select,#chips button,#colors button{height:42px;border:1px solid #393c40;border-radius:9px}#tool{min-width:0;flex:1;font:14px Arial;background:#121416;color:black;padding:0 5px}#paint,#undoBtn{width:42px;font-size:23px}#finish{padding:8px 10px}button:disabled{opacity:.37;cursor:default}#hint{font-size:13px;line-height:17px;min-height:34px;padding-top:6px;color:#ced3db;overflow-wrap:anywhere}#paint i,#colors i{display:block;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px #0002}#colors button{width:44px}#colors button.chosen{border:2px solid black}#editTitle{overflow-wrap:anywhere}#codeBtn{width:100%;margin:8px 0;text-align:left;justify-content:space-between;min-height:36px;overflow-wrap:anywhere}#choices{max-height:45dvh;overflow:auto}#choices button{width:100%;justify-content:space-between;border-bottom:1px solid #303337;min-height:44px}#info{padding:10px 15px}#card{max-height:95%;overflow:auto}#plot{min-height:0}header{padding:13px 18px}#project{font-size:14px}#near button{overflow-wrap:anywhere}#card{font-size:13px;padding:8px;max-width:70%;top:6px;left:6px}#card #pid{max-width:154px;font-weight:bold;overflow:hidden;display:block;text-overflow:ellipsis;#121416-space:nowrap;text-align:left}#coords{font:12px/1.42 monospace;margin:4px}#card #codeBtn{min-height:30px;margin:4px 0}#codeForm input{margin:4px 0 8px;padding:10px}#codeForm label{border:0;font-size:13px;padding:7px 0 2px}#chips{max-height:105px;overflow:auto}#radiusRow{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:14px}#radiusM{flex:1;width:0;margin:0;padding:9px}#redoBtn,#undoBtn,#paint{font-size:22px;width:37px;padding:0}#tools{gap:4px}#finish{padding:5px}#tool{padding:0;font-size:13px}#hint{padding-top:7px;min-height:40px}#cadBar{padding-inline:8px}#filters label{padding:9px 0}#tools option{font-size:16px}
+#inspect{position:absolute;left:9px;bottom:9px;width:min(286px,calc(100% - 66px));padding:8px 10px;background:#121416;box-shadow:0 2px 12px #0002;border:1px solid #393c40;border-radius:12px;font-size:13px;z-index:1}#inspect.high{top:9px;bottom:auto}.detail{display:flex;align-items:center;justify-content:space-between;gap:4px}.detail button{padding:8px;background:#24272b;min-height:34px}.detail b{flex:1}#summaryCAD{margin:5px 0 9px;line-height:1.4;max-height:55px;overflow:auto}#removeObj{background:#402021;color:#ff837b}#yesDelete{background:#ff837b;color:#121416}#swatches{display:flex;flex-wrap:wrap;gap:9px}#swatches button{width:34px;height:34px;border:4px solid #121416;box-shadow:0 0 0 1px #393c40;border-radius:50%}#swatches button.chosen{box-shadow:0 0 0 2px black}#anchors{max-height:27dvh;overflow:auto}#anchors select{width:55%;font:14px Arial;padding:8px;background:#121416;color:black;border:1px solid #484c50;border-radius:7px}#anchors label{justify-content:space-between}#shapeForm section,#confirmBox section{margin:15px 0 0}#errorCAD{color:#ff837b;margin:8px 0}#showCadAgain{padding:7px 12px;margin:0 auto}#shapeForm{max-height:85dvh}#areaBox,#quickArea{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 0;font-size:13px}#areaBox select,#quickArea select{border:1px solid #393c40;padding:7px;background:#121416;border-radius:7px;color:black}#cutNext{font-size:12px;padding:6px}#inspect{max-height:90%;overflow:auto}#gradePanel{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:14px;gap:8px}#gradeUnit{background:#121416;color:black;padding:7px;border:1px solid #393c40;border-radius:7px;font:14px Arial}#gradeValue{overflow-wrap:anywhere}#lab,#layoutLab{width:min(376px,96vw);max-height:90dvh;padding:17px}#lab select,#layoutLab select,#shapeForm select{max-width:100%;min-width:0;border:1px solid #393c40;padding:10px;color:#f0f2f4;background:#121416;border-radius:7px;font:14px Arial}#lab select{width:100%}#lab label,#layoutLab label{justify-content:space-between;gap:5px}#lab label select{width:67%}.tabs,.top{display:flex;align-items:center;justify-content:space-between;gap:4px}.tabs{margin:10px 0 16px;border-bottom:1px solid #393c40}.tabs button{font-size:13px;padding:10px 7px}#lab p,#layoutLab p{margin:12px 0;font-size:13px}#resultLab{#121416-space:pre-line;color:black!important;font-variant-numeric:tabular-nums}#exampleLab{font-size:11px;overflow:auto;background:#24272b;padding:9px}#lab .row{text-align:left}#stylesLab{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}#stylesLab select{flex:1;min-width:89px}#anchors button{padding:6px;background:#303337}#anchors select{width:45%}#compassLab{pointer-events:none;position:absolute;right:10px;top:10px;text-align:center;font:12px Arial}#barLab{position:absolute;pointer-events:none;bottom:9px;left:14px;font:11px Arial;text-align:center;border:1px solid black;border-top:0;background:#121416ed}#inspect{z-index:3}#labBtn{background:#303337;font-weight:bold}#layerListBox label{justify-content:flex-start;overflow-wrap:anywhere}#layerListBox input{flex:none}nav{flex-wrap:wrap;gap:2px}nav b{flex-basis:100%;order:-1;padding-left:9px}nav button{font-size:12px;padding:8px 6px}#pickMsg{position:absolute;bottom:7px;left:8px;right:60px;background:#121416;display:flex;justify-content:space-between;align-items:center;padding:6px;border:1px solid #484c50;z-index:5}#mapHint{font-size:13px}#card label{padding:3px;justify-content:space-between}#ptLayer{max-width:116px;padding:5px}#paper p,#axesBox p{margin:10px 0}#mini{width:100%;height:auto;max-height:48dvh;touch-action:none;background:#24272b}#axesBox button{margin-top:8px}#summaryCAD{max-height:92px}#parsed{#121416-space:pre;overflow:auto;font-size:11px;line-height:1.6;background:#24272b;padding:6px}#layoutLab label{padding:3px}#layoutLab select{padding:6px}#layoutLab{max-height:94dvh}#paper{width:min(94vw,385px);padding:14px;max-height:95dvh;overflow:auto}#mini{position:static;display:block;inset:auto;width:min(100%,40dvh);height:auto;aspect-ratio:8/9;max-height:none;margin:6px auto;cursor:crosshair;touch-action:none}#paper .top button{flex-shrink:0}#paper p{font-size:13px}#paper .top button:not(.dark){background:#24272b}#sheetScale{max-width:48%}#pdfNote{min-height:32px}#pdfSave{touch-action:manipulation}#pdfNote a{color:#90caff;font-size:13px;padding:7px;text-decoration:underline}#paper label{padding:6px}#paper .top{flex-wrap:wrap}#penRow{display:flex;align-items:center;gap:7px;margin-top:6px}#penRow select{background:#121416;color:#f0f2f4;border:1px solid #393c40;padding:7px;border-radius:8px;min-width:0;flex:1;font-size:13px}#penRow #penStyle{flex:1.5}#card #trashPoint{background:#402021;color:#ff837b;width:36px;height:36px;padding:8px;margin:6px auto 0 0}#eraseYes{background:#ff837b;color:#121416}#eraseDetail{margin:14px 0}#eraseTitle{overflow-wrap:anywhere}#eraseDialog section{margin:0}#card select{color:#f0f2f4;background:#121416}#tools{flex-wrap:wrap}#tools #tool{min-width:110px}#cadBar{max-height:46dvh;overflow:auto}#azBox{display:block;margin:6px 0}#azBox label{display:block}#azVal{margin:5px 0;padding:8px;width:100%}#card #trashPoint{margin-left:0;margin-right:auto}header{gap:7px;padding:12px 14px}#terrainBtn,#cadBtn{font:bold 14px Arial;padding:9px 12px;border:1px solid #393c40}#terrain{flex:1;min-height:0;display:flex;flex-direction:column}#stage3{position:relative;min-height:0;flex:1;background:#101214;overflow:hidden}#land3{inset:0;width:100%;height:100%;touch-action:none}#stage3>*:not(button){pointer-events:none}#stage3 #land3{pointer-events:auto}
+.trRow{display:flex;align-items:center;gap:5px;margin:5px 0}
+.trRow button,.trRow select,#fit3{font:13px Arial;padding:9px 5px;flex:1;border:1px solid #373a3e;#121416-space:nowrap;background:#121416;color:#f0f2f4;min-height:38px;border-radius:9px}
+.trRow button[aria-pressed=true],.trRow button.dark{background:#f0f2f4;color:#121416;border-color:#f0f2f4}
+.trHead{padding:5px 10px;margin:0;border-bottom:1px solid #303337}.trHead button{flex:none;padding-inline:10px}.trHead b{flex:1;font-size:14px}#leave3{font-size:18px;border:0}
+#trFoot{padding:4px 10px max(10px,env(safe-area-inset-bottom));border-top:1px solid #393c40}#stat3{font-size:13px;font-weight:600;line-height:1.45;margin:8px 1px 2px}#hint3{font-size:12px;color:#b7bec5;line-height:1.45;min-height:34px}
+#tip3,#key3,#fit3{position:absolute;border-radius:8px;background:#16181afa;box-shadow:0 1px 6px #0001;font:12px Arial}
+#tip3{top:9px;left:9px;max-width:75%;padding:9px;#121416-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
+#key3{bottom:10px;left:10px;right:62px;padding:8px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}#key3 i{height:9px;flex:1;border-radius:3px}
+#fit3{right:10px;bottom:9px;width:40px;font-size:23px;padding:4px}
+#box3{position:absolute;border:1px dashed #f0f2f4;background:#323c4614}
+#settings3,#report3{max-height:90dvh;padding:18px}#settings3 p,#report3 p{margin:12px 0;#121416-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+#settings3 label{font-size:13px;justify-content:space-between;padding:9px 0}#settings3 select,#limit3{background:#121416;color:black;border:1px solid #393c40;border-radius:6px;width:43%;font-size:13px;margin:0;padding:8px}#groups3{max-height:29dvh;overflow:auto}#groups3 label{justify-content:flex-start}#groups3 input{accent-color:#f0f2f4}#apply3{width:100%}
+@media(max-width:370px){header small{font-size:10px}#cadBtn,#terrainBtn{padding:8px}header{font-size:20px;gap:4px}.trRow button,.trRow select{font-size:12px;padding-inline:4px}}
+@media(max-height:470px){#terrain{display:grid;grid-template-columns:1fr 265px;grid-template-rows:auto 1fr}.trHead{grid-column:span 2}#trFoot{overflow:auto}.trRow button{font-size:11px}}#cad14{max-height:23dvh;overflow:auto}#cad14 label{justify-content:flex-start;gap:9px}#cad14 input{width:19px;accent-color:black}#opts14 summary{padding:12px 0;font-weight:bold;cursor:pointer}#measure14{margin-top:6px}#measure14 select{flex:1;margin:0;font-size:13px;padding:6px}#measure14 button{flex:0 0 auto;padding:5px}#themes{display:flex;border-radius:13px;padding:3px;background:#24272b}#themes button{padding:9px;background:transparent;color:#b8bec5}#themes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#themes [aria-pressed=true]{background:#121416;color:#f0f2f4;box-shadow:0 1px 5px #0002}main:has(#home[hidden]) #themes{display:none}#home:not([hidden]){display:flex;flex-direction:column}#home>*{flex-shrink:0}#restore15{margin-top:auto;padding:17px 0;font-size:14px;color:#b7bec5}#list{padding-bottom:15px}
+html{color-scheme:dark}#empty svg{filter:invert(1)}#themes [aria-pressed=true]{background:#44494f;color:white}#themes button{color:#adb2bb}#stage3{background:#101214}</style>
+<style>
+select,select option,optgroup{color:#17191d!important;background-color:#fff!important;-webkit-text-fill-color:#17191d!important;color-scheme:light}
+html.n16 select,html.n16 option,html.n16 optgroup{color:#f5f6f8!important;background-color:#22262b!important;-webkit-text-fill-color:#f5f6f8!important;color-scheme:dark}
+header{padding:10px 14px;gap:7px;font-size:21px}header>svg{width:28px;height:28px}#cadBtn,#terrainBtn{font-size:13px;padding:8px 10px}
+#trFoot{padding:3px 9px max(5px,env(safe-area-inset-bottom))}.trRow{margin:4px 0;gap:4px}.trRow button,.trRow select{font-size:12px;min-height:36px;padding:6px 4px}.trHead{padding:4px 9px;margin:0}.trHead button{padding-inline:7px}#camera3 select{min-width:0;width:57px}#stat3{margin:4px 0 1px;font-size:12px}#hint3{min-height:18px;line-height:16px}#measure14 select{min-width:0}#measure14 button{min-width:36px}#measure14 #save16{flex:0 0 auto;padding:5px 8px}#tools button,#tools select{height:38px}#tools #tool{font-size:14px}#cadBar{padding-block:7px}#choices{max-height:55dvh;overflow:auto}#choices button{width:100%}#show16{font-weight:bold}
+@media(max-width:370px){header small{font-size:10px}#camera3 button,#camera3 select{font-size:11px}.trHead button{padding-inline:5px}}
+#tools #pickTool16{flex:1;min-width:112px;justify-content:space-between;font-size:13px;padding:4px 8px}#pickTool16:after{content:'⌄'}#menu16{max-height:82dvh;overflow:auto}#options16 button{width:100%;justify-content:start;min-height:42px;font-size:15px}#options16 [aria-pressed=true]{background:#e8ebef;font-weight:bold}html.n16 #options16 button{background:#121416;color:#f6f7fa;-webkit-text-fill-color:#f6f7fa}html.n16 #options16 [aria-pressed=true]{background:#373d45}html.n16 #barLab{border-color:#ddd}html.n16 #paint i{border:1px solid #aaa}
+</style><main><header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="11"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9"/><path fill="currentColor" stroke="none" d="M22 9l-4 9-9 5 5-10z"/></svg>GeoCat<small>0.16</small><div id="themes"><button id="sun15" aria-label="Світла тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><button id="moon15" aria-label="Темна тема"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></div><button id="cadBtn" hidden onclick="switchCad()">CAD</button><button id="terrainBtn" hidden>3D</button></header><div id="terrain" hidden>
+<div class="trRow trHead"><button id="leave3" aria-label="Назад до плану">←</button><b id="name3"></b><button id="xyz16">Пікети XYZ</button><button id="source3">Пікети</button><button id="build3" class="dark">Побудувати</button></div>
+<div id="stage3"><canvas id="land3" aria-label="Просторова модель рельєфу"></canvas>
+<div id="tip3" hidden></div><div id="key3" hidden><span id="min3"></span><i></i><span id="max3"></span></div>
+<div id="box3" hidden></div>
+<button id="fit3" title="Показати все" aria-label="Показати все">⛶</button>
+</div>
+<div id="trFoot">
+<div class="trRow" id="pickTools"><button data-mode="move">Зсув</button><button data-mode="pick">Вибір</button><button data-mode="add">Рамка +</button><button data-mode="sub">Рамка −</button></div>
+<div class="trRow" id="camera3" hidden><button data-mode="spin">Орбіта</button><button data-mode="move">Зсув</button><button id="top3">Зверху</button><button id="show16" aria-pressed="false">Вигляд</button><select id="ex3" aria-label="Вертикальний масштаб"><option value="1">Z ×1</option><option value="2">Z ×2</option><option value="5">Z ×5</option></select></div>
+<div class="trRow" id="layers3" hidden><button id="dots3">Точки</button><button id="edges3">Сітка</button><button id="solid3">Поверхня</button><button id="color3">Палітра</button></div>
+<div class="trRow" id="measure14" hidden><select id="met14"><option value="">Інструменти 3D</option><option value="line">Відрізок XYZ</option><option value="poly">Полілінія XYZ</option><option value="grade">Ухил А → Б</option><option value="area">Площа поверхні</option></select><button hidden id="save16" class="dark">Зберегти</button><button hidden id="undo14">↶</button><button hidden id="clear14">Скинути</button></div><div id="stat3"></div><div id="hint3" role="status"></div>
+</div></div>
+<dialog id="settings3"><div class="top"><h1>Склад моделі</h1><button id="cancel3" aria-label="Скасувати">×</button></div>
+<details id="opts14"><summary>Креслення CAD</summary><p>Лінії з висотами проходять через пікети XYZ. Решта контурів проєктується на рельєф. Редагування доступне в CAD.</p><div class="trRow"><button id="all14">Усі</button><button id="none14">Сховати всі</button></div><div id="cad14"></div></details><b>Пікети моделі</b><p>Для рельєфу виберіть точки землі. Для будівель відкрийте «Пікети XYZ» без тріангуляції.</p>
+<div class="trRow"><button id="every3">Усі</button><button id="vis3">Видимі 2D</button><button id="clear3">Очистити</button></div>
+<div id="groups3"></div>
+<label>Межа моделі<select id="bound3"></select></label>
+<label>Гранична довжина ребра, м<input id="limit3" inputmode="decimal" placeholder="Без ліміту"></label>
+<p id="checks3"></p><button class="dark" id="apply3">Застосувати</button></dialog>
+<dialog id="report3"><h1>Перевірка рельєфу</h1><p id="detail3"></p><div class="top"><button id="fix3">Назад</button><button id="go3" class="dark">Побудувати</button></div></dialog>
+<div id="notice" hidden></div>
+<article id="home"><section><h1>Проєкти</h1><button class="dark" onclick="modal.showModal();titleBox.focus()">＋ Новий проєкт</button></section>
+<input hidden id="backupInput" type="file" accept=".json" onchange="restoreLab(this.files[0]);this.value=''"><div id="list"></div><div id="empty">
+<svg width="160" height="128" viewBox="0 0 160 128" fill="none" stroke="#222" stroke-width="1.6"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#bbb" stroke="none"/></pattern></defs><rect width="160" height="128" fill="url(#grid)" stroke="none"/><path d="M32 95V38q0-6 6-6h26l11 11h44q6 0 6 6v46z" fill="#eee"/><path d="M32 96l9-41h95l-9 41z" fill="white"/><path d="M59 82l16-15 17 11 17-13"/><g fill="#222"><circle cx="59" cy="82" r="2"/><circle cx="75" cy="67" r="2"/><circle cx="92" cy="78" r="2"/><circle cx="109" cy="65" r="2"/></g></svg>
+<h2>Проєктів поки немає</h2><p>Створи проєкт і додай TXT-файл<br>із координатами точок.</p></div><button class="row" id="restore15" onclick="backupInput.click()">Відновити проєкт з JSON ↗</button></article>
+<footer id="local">Збереження на цьому пристрої <span>TXT</span></footer>
+<div id="view" hidden><nav><button onclick="back()" aria-label="До проєктів">←</button><b id="project"></b><button id="filterBtn" onclick="filterMenu()">Фільтр</button><button id="labBtn" onclick="openLab()">Інструменти</button><button id="quickLayers" onclick="openLab();pageLab(1)">Шари</button><button id="swap" onclick="northOK.checked=!!cur.grid;axesBox.showModal()">Осі</button></nav>
+<div id="upload"><h2>Додай точки</h2><p>TXT · Назва, X, Y, Z, код<br>Z і код необов’язкові</p><button class="dark" onclick="file.click()">＋ Вибрати TXT</button></div>
+<aside id="plot"><canvas id="map"></canvas><div id="pickMsg" hidden><b id="mapHint"></b><button onclick="stopMap();lab.showModal()">Скасувати</button></div><div id="compassLab">▲<br>+X</div><div id="barLab"></div><div id="inspect" hidden><div class="detail"><b id="kind"></b><button id="moreObj" onclick="cycleObj()"></button><button onclick="dismiss();draw()" aria-label="Закрити об’єкт">×</button></div><div id="summaryCAD"></div><div id="areaBox" hidden><b id="areaResult"></b><select id="unitBox" aria-label="Одиниці площі" onchange="units(this.value)"><option value="m">м²</option><option value="s">сотки</option><option value="h">га</option></select></div><div class="detail"><button id="modify" onclick="editShape()">Змінити</button><button id="removeObj" onclick="confirmBox.showModal()">Видалити</button></div></div><div id="card" hidden><div><button id="pid" onclick="editCode(true)" title="Редагувати назву й код"></button><button aria-label="Закрити" onclick="selectPoint(null)">×</button></div><output id="coords"></output><label>Шар<select id="ptLayer" onchange="changeLayerPt()"></select></label><button id="undoRename" hidden onclick="undoPoint()">↶ Повернути назву й код</button><button id="nextPt" onclick="cycle()"></button><button id="trashPoint" title="Видалити пікет" aria-label="Видалити пікет" onclick="askErase()"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></div><button id="fit" onclick="reset()" aria-label="Показати всі точки"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/><circle cx="10" cy="10" r="2"/></svg></button></aside><div id="cadBar" hidden>
+<div id="radiusRow" hidden><span>Радіус, м</span><input id="radiusM" inputmode="decimal" placeholder="За пікетом" aria-label="Радіус у метрах" oninput="statusCad()"><button onclick="radiusM.value='';statusCad()">Очистити</button></div><button id="showCadAgain" hidden onclick="cadVisible.checked=true;toggleCadLayer()">Показати CAD</button><div id="tools"><button id="pickTool16" aria-haspopup="dialog">Відрізок</button><select hidden id="tool" aria-label="Інструмент CAD" onchange="changeTool()"><option value="line">╱　Відрізок</option><option value="poly">⌁　Полілінія</option><option value="arc">◠　Дуга</option><option value="circle">○　Коло</option><option value="curve">∿　Сплайн</option><option value="rect">▭　Прямокутник</option><option value="cut">✂ Видалити сегмент</option><option value="measure">↔ Відстань</option><option value="grade">∠ Ухил і похила відстань</option><option value="area">▱ Площа</option><option value="select">↖ Вибір</option></select>
+<button id="paint" onclick="palette.showModal()" aria-label="Колір креслення"><i></i></button>
+<button id="undoBtn" onclick="undoCad()" aria-label="Скасувати останню дію">↶</button>
+<button id="redoBtn" onclick="redoCad()" aria-label="Повторити скасовану дію">↷</button><button id="cutNext" hidden onclick="selectCut((cutOptions.indexOf(cutAt)+1)%cutOptions.length)"></button><button id="finish" class="dark" onclick="finishAction()">Готово</button></div>
+<div id="quickArea" hidden><b id="areaLive"></b><select id="quickUnit" aria-label="Одиниці площі" onchange="units(this.value)"><option value="m">м²</option><option value="s">сотки</option><option value="h">га</option></select></div><div id="gradePanel" hidden><b id="gradeValue"></b><select id="gradeUnit" aria-label="Одиниці ухилу" onchange="cur.degrees=this.value==='deg';save();statusCad()"><option value="pct">%</option><option value="deg">°</option></select></div><div id="penRow"><svg width="40" height="24"><line id="samplePen" x1="0" x2="40" y1="12" y2="12"/></svg><select id="penStyle" aria-label="Тип лінії"><option value="solid">Суцільна</option><option value="dash">Штрихова</option><option value="dot">Пунктирна</option><option value="center">Штрихпунктирна</option></select><select id="penMM"><option value="0.1">0.10 мм</option><option value="0.13">0.13 мм</option><option value="0.18">0.18 мм</option><option value="0.25" selected>0.25 мм</option><option value="0.35">0.35 мм</option><option value="0.5">0.50 мм</option><option value="0.7">0.70 мм</option><option value="1">1.00 мм</option><option value="1.4">1.40 мм</option><option value="2">2.00 мм</option></select></div><div id="hint"></div></div><footer id="info"></footer></div>
+<dialog id="shapeForm"><h1 id="editKind"></h1><h2>Колір</h2><div id="swatches"></div><div id="sizeEdit"><label for="newRadius">Радіус, м</label><input id="newRadius" inputmode="decimal"></div><div id="stylesLab"><select id="shapeLayer" aria-label="Шар"></select><select id="lineType"><option value="solid">Суцільна</option><option value="dash">Штрихова</option><option value="dot">Пунктирна</option><option value="center">Штрихпунктирна</option></select><select id="lineWeight"><option value="0.1">0.10 мм</option><option value="0.13">0.13 мм</option><option value="0.18">0.18 мм</option><option value="0.25">0.25 мм</option><option value="0.35">0.35 мм</option><option value="0.5">0.50 мм</option><option value="0.7">0.70 мм</option><option value="1">1.00 мм</option><option value="1.4">1.40 мм</option><option value="2">2.00 мм</option></select></div><div id="anchorEdit"><h2>Прив’язка до пікетів</h2><div id="anchors"></div></div><p id="errorCAD"></p><section><button onclick="shapeForm.close()">Скасувати</button><button class="dark" onclick="applyShape()">Зберегти</button></section></dialog>
+<dialog id="confirmBox"><h1>Видалити об’єкт?</h1><p style="margin-top:14px">Пікети зйомки залишаться на місці.</p><section><button onclick="confirmBox.close()">Скасувати</button><button id="yesDelete" onclick="removeShape()">Так, видалити</button></section></dialog><dialog id="filters"><h1>Фільтр</h1><label><input type="checkbox" id="labelsToggle" onchange="cur.labels=this.checked;save();draw()">Назви пікетів</label><label><input type="checkbox" id="cadVisible" onchange="toggleCadLayer()">CAD · креслення й розміри</label><h2>Групи пікетів</h2><section><button onclick="toggleAll(true)">Усі</button><button onclick="toggleAll(false)">Жодної</button></section><div id="groups"></div><section><small id="total"></small><button class="dark" onclick="filters.close()">Готово</button></section></dialog><dialog id="edit"><form id="codeForm"><h1 id="editTitle"></h1><label for="renamePt">Назва пікета</label><input id="renamePt" maxlength="120" required autocomplete="off"><label for="codeInput">Код пікета</label><input id="codeInput" maxlength="40" required autocomplete="off" autocapitalize="characters"><div id="chips"></div><p>Зміна назви не змінює код і координати.</p><section><button type="button" onclick="edit.close()">Скасувати</button><button class="dark">Зберегти</button></section></form></dialog>
+<dialog id="palette"><h1>Колір креслення</h1><div id="colors"></div><button onclick="palette.close()">Закрити</button></dialog>
+<dialog id="menu16"><div class="top"><h1>Інструменти CAD</h1><button onclick="menu16.close()" aria-label="Закрити">×</button></div><div id="options16"></div></dialog><dialog id="near"><h1>Вибери пікет</h1><div id="choices"></div><button onclick="near.close()">Скасувати</button></dialog><dialog id="lab">
+<div class="top"><h1>GeoCat · Інструменти</h1><button onclick="lab.close()">Закрити</button></div>
+<div class="tabs"><button onclick="pageLab(0)">Обчислення</button><button onclick="pageLab(1)">Шари</button><button onclick="pageLab(2)">Експорт</button></div>
+<div id="workLab">
+<select id="operation" onchange="labInputs()"><option value="offset">Точка → відрізок</option><option value="bearing">Дирекційний кут</option><option value="az">Азимут за орієнтиром</option><option value="angle">Кут А–В–С</option><option value="height">Перевищення</option><option value="mid">Середина відрізка</option><option value="cross">Перетин відрізків</option><option value="join">Об’єднати лінії</option></select>
+<button class="row" id="chooseMap" onclick="mapCalc()">Вибрати пікети на плані ↗</button><section id="azBox" hidden><p>Обери станцію A, орієнтир B і ціль C. Введи відомий азимут A → B у десяткових градусах. Результат стосується тієї самої півночі, що й орієнтир. Вісь X спрямована вгору, Y — праворуч.</p><label>Азимут A → B, °<input id="azVal" inputmode="decimal" placeholder="0…359,999" oninput="computeLab()"></label></section><div id="pickLab"></div><p id="resultLab"></p><button id="actionLab" class="dark" onclick="applyLab()"></button>
+</div>
+<div id="layerLab" hidden><p>Активний шар приймає нові об’єкти. Галочка керує видимістю.</p><select id="activeLayer" onchange="cur.layer=this.value;cur.mask=cur.mask.filter(v=>v!==cur.layer);layerList();save();refresh()"></select><label>Код<select id="batchGroup"></select></label><button class="row" onclick="assignGroup()">Перенести групу на активний шар</button><div id="layerListBox"></div><div class="top"><input placeholder="Назва шару" maxlength="36" id="layerName"><button onclick="addLayer()">Додати</button></div><button class="row" onclick="lab.close();filterMenu()">Коди пікетів та видимість CAD →</button></div>
+<div id="exportLab" hidden><select id="scopeLab"><option value="all">Весь проєкт</option><option value="visible">Видимі дані</option></select><p id="axesNote"></p>
+<button class="row" onclick="writeTxt()">TXT · назва, X, Y, Z, код</button>
+<label>Висота підписів, м<select id="dxfSize"><option>0.3</option><option selected>0.7</option><option>1</option><option>1.5</option><option>2.5</option></select></label><button class="row" onclick="writeDxf()">DXF · план, підписи та висоти</button>
+<button class="row" onclick="openPdf()">PDF · весь план або рамка</button>
+<p>PDF будується за координатами. Висота тексту DXF задається в метрах плану й впливає тільки на підписи. У DXF сплайни апроксимовано ламаними. Штрихування площ передається контуром.</p>
+<button class="row" onclick="downloadFile('json',JSON.stringify(cur),'application/json')">Зберегти копію проєкту · JSON</button><p>Копія містить пікети, шари, креслення, виміри та збережену 3D-модель. На головному екрані натисни «Відновити проєкт з JSON», щоб відкрити її окремо.</p></div>
+</dialog>
+<dialog id="layoutLab"><h1>Імпорт TXT</h1><p>Зістав колонки із зразком. Код із назви — лише припущення за префіксом.</p><pre id="exampleLab"></pre><label>Роздільник<select id="sep"><option value="auto">Авто</option><option value="tab">Табуляція</option><option value="space">Пробіли</option><option value="comma">Кома</option><option value="semi">Крапка з комою</option></select></label><label><input type="checkbox" id="skipHeader">Перший рядок — заголовок</label><div id="colLab"></div><pre id="parsed"></pre><div class="top"><button onclick="layoutLab.close()">Скасувати</button><button class="dark" onclick="layoutLab.close('ok')">Імпортувати</button></div></dialog>
+<dialog id="joinTip"></dialog><dialog id="axesBox"><h1>Осі плану</h1><p>Угорі завжди +X, праворуч +Y. Перестановка колонок змінює координати, а не повертає план.</p><label><input type="checkbox" id="northOK">+X — північ сітки, +Y — схід</label><p>Джерело — вибрані колонки TXT. Географічна північ не визначається.</p><button onclick="if(confirm('Поміняти X і Y місцями для всього проєкту?')){axesBox.close();cur.grid=false;flip()}">Поміняти X і Y</button><button class="dark" onclick="cur.grid=northOK.checked;save();axesBox.close();refresh()">Готово</button></dialog>
+<dialog id="paper"><div class="top"><h1>PDF · A4</h1><button onclick="paper.close()">×</button></div><p>Тягни за середину, щоб пересунути рамку, або за краї, щоб змінити розмір.</p><div class="top"><button onclick="crop=null;preview()">Весь план</button><button onclick="frameHome()">Рамка</button></div><canvas id="mini" width="640" height="720"></canvas><div class="top"><small id="sheetScale"></small><button class="dark" id="pdfSave" onclick="sendPdf()">Зберегти PDF</button></div><label><input type="checkbox" id="printLabels">Назви пікетів</label><div id="pdfNote" role="status"></div></dialog><dialog id="eraseDialog"><h1 id="eraseTitle"></h1><p id="eraseDetail"></p><section><button onclick="eraseDialog.close()">Скасувати</button><button id="eraseYes" onclick="erasePoint()">Так, видалити</button></section></dialog><dialog id="modal"><form id="create"><h1>Новий проєкт</h1><input required maxlength="80" pattern=".*\S.*" id="titleBox" placeholder="Назва проєкту" aria-label="Назва проєкту"><section><button type="button" onclick="modal.close()">Скасувати</button><button class="dark">Створити</button></section></form></dialog>
+
+<input type=file hidden id="file" accept=".txt,text/plain"></main>
+<script>
+let nightMode=false
+function theme15(v){
+nightMode=v;document.documentElement.classList.toggle('n16',v);document.getElementById('night15').media=v?'all':'not all'
+sun15.setAttribute('aria-pressed',!v);moon15.setAttribute('aria-pressed',v)
+try{localStorage.geocatTheme=v?'dark':'light'}catch{}}
+sun15.onclick=()=>theme15(false);moon15.onclick=()=>theme15(true)
+try{theme15(localStorage.geocatTheme==='dark')}catch{theme15(false)}
+
+function fields(s,sep){
+if(sep==='auto'||!sep)sep=s.includes('\t')?'tab':s.includes(';')?'semi':(s.match(/,/g)||[]).length>=2&&!/\d\s+[-+]?\d/.test(s)?'comma':'space'
+let delim={tab:'\t',semi:';',comma:','}[sep]
+if(!delim)return s.trim().split(/\s+/)
+let row=[],q=false,v=''
+for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+=c;i++}else q=!q}else if(c===delim&&!q){row.push(v.trim());v=''}else v+=c}
+row.push(v.trim());return row}
+function parse(txt,cols=[1,2,3,4,0]){
+let points=[],bad=[],invalidZ=[],skip=cols.skip
+txt.split(/\r\n?|\n/).forEach((s,i)=>{
+if(!s.trim()||s.trim().startsWith('#'))return
+if(skip){skip=false;return}let a=fields(s,cols.sep)
+let num=v=>/^[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(v?.trim())?Number(v.trim().replace(',','.')):NaN
+a=cols.map(j=>j>0?a[j-1]?.trim():'');let x=num(a[1]),y=num(a[2])
+if(!a[0]||!Number.isFinite(x)||!Number.isFinite(y))bad.push(i+1)
+else {if(a[3]&&!Number.isFinite(num(a[3])))invalidZ.push(i+1);points.push([x,y,a[0],num(a[3]),cols[4]===0?null:a[4]||"Без коду"])}
+});return {points,bad,invalidZ}}
+let db=[],cur,k=1,dx=0,dy=0,ctx=map.getContext('2d')
+function warn(){notice.hidden=false;notice.textContent='Сховище недоступне або переповнене. Зміни можуть зникнути після закриття.'}
+try{db=JSON.parse(localStorage.geocatLab1||'[]')}catch{warn()}
+function save(){try{localStorage.geocatLab1=JSON.stringify(db)}catch{warn()}}
+function back(){pickingMap=null;pickMsg.hidden=true;if(draft.length&&!confirm("Вийти без збереження незавершеної побудови?"))return;dismiss();draft=[];terrainBtn.hidden=cadBtn.hidden=true;home.hidden=local.hidden=false;view.hidden=true;empty.hidden=!!db.length;list.replaceChildren()
+for(let p of db){let el=document.createElement('button');el.className='row';el.innerHTML='<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h8l3 3h9v12H2z"/></svg><span><b></b><small></small></span>›';el.querySelector('b').textContent=p.name;el.querySelector('small').textContent=p.points.length?'Точок · '+p.points.length:'Без точок';el.onclick=()=>openP(p);list.append(el)}}
+
+create.onsubmit=e=>{e.preventDefault();cur={name:titleBox.value.trim(),points:[],labels:true};db.unshift(cur);save();titleBox.value='';modal.close();openP(cur)}
+function openP(p){dismiss();cur=p;cur.layers??=["0"];cur.layer??="0";cur.mask??=[];syncLayer();home.hidden=local.hidden=true;view.hidden=false;project.textContent=p.name;let yes=!!(p.points.length||p.shapes?.length);plot.hidden=quickLayers.hidden=labBtn.hidden=swap.hidden=info.hidden=filterBtn.hidden=!yes;upload.hidden=yes;selected=null;card.hidden=true;cur.off??=[];cur.shapes??=[];cur.past??=cur.shapes.map((s,at)=>({at,old:[],items:[s]}));cur.future??=[];clearTemp();ids=new Map(cur.points.map((p,i)=>[p,i]));cad=false;draft=[];cadBar.hidden=true;terrainBtn.hidden=!cur.points.length;cadBtn.hidden=!yes;cadBtn.textContent="CAD";cadBtn.setAttribute("aria-pressed","false");if(yes){refresh();reset()}}
+file.onchange=async()=>{let f=file.files[0],p=cur;if(!f)return;file.value=''
+try{let raw=await f.text(),cols=await importCols(raw);if(!cols)return;let {points,bad,invalidZ}=parse(raw,cols);if(invalidZ.length&&!confirm("Нечислова Z у "+invalidZ.length+" рядках. Імпортувати їх без висоти?"))return;if(!points.length)return alert('Координат не знайдено. Перевір формат TXT.')
+if(bad.length&&!confirm('Прочитано точок: '+points.length+'. Пропущено рядків: '+bad.length+' ('+bad.slice(0,8).join(', ')+'). Продовжити?'))return
+Object.assign(p,{points,filename:f.name,flip:true});save();openP(p)}catch{alert('Не вдалося відкрити файл.')}}
+function flip(){cur.flip=!cur.flip;save();openP(cur)}
+let selected=null,hits=[],shown=[]
+const group=p=>p[4]||original(p),original=p=>p[2].replace(/\d+$/,'')||'Числові'
+function refresh(){
+shown=cur.points.filter(p=>!cur.off.includes(group(p))&&!cur.mask.includes(layerFor(p)))
+labelsToggle.checked=!!cur.labels
+filterBtn.textContent=cur.off.length?'Фільтр •':'Фільтр'
+swap.textContent='Осі';compassLab.innerHTML=cur.grid?'▲<br>Пн сітки':'▲<br>+X'
+info.textContent='Пікети  '+shown.length+' / '+cur.points.length+'     '+cur.filename
+if(!shown.includes(selected)){selected=null;card.hidden=true}
+draw()}
+function filterMenu(){
+groups.replaceChildren();let counts=new Map()
+for(let p of cur.points)counts.set(group(p),(counts.get(group(p))||0)+1)
+for(let [g,n] of [...counts].sort((a,b)=>b[1]-a[1])){
+let l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span><small></small>'
+let c=l.firstChild;c.value=g;c.checked=!cur.off.includes(g);c.onchange=updateFilter;l.children[1].textContent=g;l.lastChild.textContent=n;groups.append(l)}
+total.textContent='Видно '+shown.length;filters.showModal()}
+function toggleAll(v){for(let c of groups.querySelectorAll('input'))c.checked=v;updateFilter()}
+function updateFilter(){if(draft.length&&!confirm('Зміна груп скине незавершену побудову. Продовжити?')){for(let c of groups.querySelectorAll('input'))c.checked=!cur.off.includes(c.value);return}clearTemp();if(cad&&draft.length){draft=[];statusCad('Фільтр змінено. Вибери перший пікет')}cur.off=Array.from(groups.querySelectorAll('input:not(:checked)'),c=>c.value);selected=null;save();refresh();total.textContent='Видно '+shown.length}
+function reset(){if(view.hidden||plot.hidden)return
+let l=Infinity,r=-Infinity,t=-Infinity,b=Infinity
+let extent=(shown.length?shown:cur.points).slice()
+for(let {t:type,refs,radius} of (cur.hideCAD?[]:cur.shapes.filter(visibleLab))){
+let ps=refs.map(pointOf),[a,c]=ps;extent.push(...ps)
+if(type==='circle'){let rad=radius??Math.hypot(a[0]-c[0],a[1]-c[1]);extent.push([a[0]-rad,a[1]-rad],[a[0]+rad,a[1]+rad])}
+if(type==='arc'){
+let arc=arc3(ps);if(!arc)continue
+let [x,y,rad,start,end,rev]=arc,tau=2*Math.PI,span=q=>((rev?-1:1)*(q-start)+2*tau)%tau
+for(let q of [0,Math.PI/2,Math.PI,Math.PI*1.5])if(span(q)<=span(end))extent.push([x+Math.cos(q)*rad,y+Math.sin(q)*rad])}
+if(type==='curve')for(let i=1;i<ps.length;i++){
+let q=ps[i-1],r=ps[i],s=ps[i-2]||q,z=ps[i+1]||r
+extent.push([0,1].map(j=>q[j]+(r[j]-s[j])/6),[0,1].map(j=>r[j]-(z[j]-q[j])/6))}}
+for(let [x,y] of extent){if(cur.flip)[x,y]=[y,x];l=Math.min(l,x);r=Math.max(r,x);t=Math.max(t,y);b=Math.min(b,y)}
+if(!Number.isFinite(l)){draw();return}
+let w=map.clientWidth,h=map.clientHeight;k=Math.min((w-54)/(r-l||1),Math.max(1,h-124)/(t-b||1));dx=w/2-(r+l)/2*k;dy=h/2+(t+b)/2*k-24;draw()}
+function pos(p){return [dx+p[+!!cur.flip]*k,dy-p[+!cur.flip]*k]}
+function draw(){scaleLab();
+let d=devicePixelRatio,w=map.clientWidth,h=map.clientHeight;map.width=w*d;map.height=h*d;ctx.scale(d,d);ctx.font='12px Arial';ctx.strokeStyle=ctx.fillStyle=nightMode?'#eff2f4':'#141414'
+paths=[];dimBoxes=[]
+if(!cur.hideCAD){
+let displayed=cur.shapes.filter(visibleLab).filter(s=>s.t!=="area"||screenArea(s.refs.map(pointOf))*k*k>=64)
+for(let shape of displayed)paths.push([shape,geometry(shape)])
+if(cad){if(tool.value==='area')areaDraft();else geometry({t:tool.value,ink,refs:draft,...penProps()},true);overlay()}
+if(chosen&&displayed.includes(chosen))geometry({...chosen,ink:phase?'#db231b':'#efb900'},false,true)
+if(chosen)dimension(chosen,true)
+if(!cad)for(let s of displayed)if(["grade","area","distance"].includes(s.t)&&s!==chosen)dimension(s,false)
+if(cad){if(draft.length>1&&['curve','poly'].includes(tool.value))dimension({t:tool.value,refs:draft},false)
+for(let s of displayed)if(s!==chosen)dimension(s,false)}
+}let visible=[]
+for(let p of shown){let [x,y]=pos(p);if(x<0||x>w||y<0||y>h)continue;visible.push([x,y,p]);ctx.beginPath();ctx.arc(x,y,2.6,0,Math.PI*2);ctx.fill()}
+renderPicked();if(selected){let [x,y]=pos(selected);ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.lineWidth=2;ctx.stroke()}
+if(cur.labels){
+let index=new Map()
+function cells([l,t,r,b],cb){for(let i=Math.floor(l/36);i<=Math.floor(r/36);i++)for(let j=Math.floor(t/36);j<=Math.floor(b/36);j++)if(cb(i+'_'+j))return true}
+function occupy(box){cells(box,key=>{if(!index.has(key))index.set(key,[]);index.get(key).push(box)})}
+dimBoxes.forEach(occupy);for(let [x,y] of visible)occupy([x-4,y-4,x+4,y+4])
+for(let [x,y,p] of visible){
+let a=ctx.measureText(p[2]).width+3
+for(let [u,v] of [[x+6,y-4],[x-a-6,y-4],[x+6,y+13],[x-a-6,y+13]]){
+if(u<0||v<12||u+a>w||v+3>h||cells([u,v-12,u+a,v+3],key=>index.get(key)?.some(([l,t,r,b])=>u<r&&u+a>l&&v-12<b&&v+3>t)))continue
+ctx.fillText(p[2],u,v);occupy([u,v-12,u+a,v+3]);break}}}}
+function selectPoint(p){
+selected=p;card.hidden=!p;draw();if(!p)return
+setOptions(ptLayer,cur.layers,layerFor(p));undoRename.hidden=!p[5]?.length;pid.textContent=p[2]+' ✎';coords.textContent=['X  ','Y  ','Z  '].map((s,i)=>{let n=p[i===2?3:cur.flip?i:1-i];return s+(Number.isFinite(n)?n.toFixed(3)+' м':'—')}).join('\n')
+nextPt.hidden=hits.length<2;nextPt.textContent='Наступний поруч  '+(hits.indexOf(p)+1)+' / '+hits.length}
+function askErase(){
+if(!selected)return
+let i=ids.get(selected),count=cur.shapes.filter(s=>s.refs.includes(i)).length
+eraseTitle.textContent='Видалити пікет '+selected[2]+'?'
+eraseDetail.textContent='Пікет зникне з проєкту й експорту. Вихідний TXT залишиться без змін.'+(count?' Пов’язаних об’єктів: '+count+'. Креслення збережуть форму, вершини втратять прив’язку до цього пікета.':'')
+eraseDialog.showModal()}
+function erasePoint(){
+let i=ids.get(selected);if(i==null)return
+let fixed=selected.slice(0,4)
+let all=new Set([...cur.shapes,...cur.past.concat(cur.future).flatMap(e=>[...e.old,...e.items])])
+for(let s of all)s.refs=s.refs.map(r=>Array.isArray(r)?r:r===i?fixed:r>i?r-1:r)
+cur.points.splice(i,1);ids=new Map(cur.points.map((p,j)=>[p,j]))
+eraseDialog.close();hits=[];selected=null;card.hidden=true;clearTemp();dismiss();save();refresh()
+if(!cur.points.length&&!cur.shapes.length)openP(cur)}
+function sameRef(a,b){return a===b||Array.isArray(a)&&Array.isArray(b)&&len(a,b)===0}
+function undoPoint(){
+let p=selected,[name,code]=p[5].at(-1)
+if(cur.points.some(q=>q!==p&&q[2]===name))return alert('Цю назву вже використано')
+p[5].pop();p[2]=name;p[4]=code;cur.off=cur.off.filter(x=>x!==group(p));save();refresh();selectPoint(p)}
+function cycle(){selectPoint(hits[(hits.indexOf(selected)+1)%hits.length])}
+let tap
+map.onpointerup=e=>{if(!tap||Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>6)return
+let dist=p=>{let [x,y]=pos(p);return Math.hypot(x-e.offsetX,y-e.offsetY)}
+hits=shown.filter(p=>dist(p)<16).sort((a,b)=>dist(a)-dist(b));if(pickingMap){if(hits.length)snap(dist);return}
+if(cad&&cur.hideCAD)return
+let x=e.offsetX,y=e.offsetY,selectMode=cad&&tool.value==='select',targets=under(x,y)
+if(!selectMode&&hits.length&&targets.every(s=>s.t==='area')&&dist(hits[0])<12)targets=[]
+if(targets.length&&(selectMode||(!cad&&(!hits.length||dist(hits[0])>6))||(cad&&!draft.length&&!hits.length&&!['cut','measure','area','grade'].includes(tool.value)))){
+alternatives=targets;chooseObj(targets[0],y);return}
+if(chosen){dismiss();draw()}
+if(selectMode)return
+if(cad&&tool.value==='measure'&&hits.length>1&&dist(hits[0])<10&&dist(hits[1])<dist(hits[0])+5)return snap(dist)
+if(cad&&tool.value==='cut')cutTap(e.offsetX,e.offsetY);else if(cad&&tool.value==='measure')measureTap(e.offsetX,e.offsetY,hits[0]&&dist(hits[0])<10?hits[0]:null);else if(cad)snap(dist);else if(hits.length)selectPoint(hits[0])}
+let fingers=new Map()
+function zoom(x,y,f){dx=x+(dx-x)*f;dy=y+(dy-y)*f;k*=f;draw()}
+map.onwheel=e=>{e.preventDefault();zoom(e.offsetX,e.offsetY,e.deltaY<0?1.25:.8)}
+map.onpointerdown=e=>{tap=fingers.size?null:e;map.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)}
+map.onlostpointercapture=e=>fingers.delete(e.pointerId)
+map.onpointermove=e=>{let a=fingers.get(e.pointerId);if(!a)return;let b=[...fingers.values()].find(i=>i!==a);fingers.set(e.pointerId,e)
+if(b){let dist=i=>Math.hypot(i.clientX-b.clientX,i.clientY-b.clientY);if(dist(a)&&dist(e))zoom(b.offsetX,b.offsetY,dist(e)/dist(a))}
+else{dx+=e.clientX-a.clientX;dy+=e.clientY-a.clientY;draw()}}
+let cad=false,draft=[],ink='#202124',ids=new Map()
+function editCode(byName=false){renamePt.value=selected[2];
+editTitle.textContent='Пікет '+selected[2];codeInput.value=group(selected);chips.replaceChildren()
+for(let name of new Set(cur.points.map(group))){
+let el=document.createElement('button');el.type='button';el.textContent=name;el.onclick=()=>codeInput.value=name;chips.append(el)}
+edit.showModal();(byName?renamePt:codeInput).select()}
+codeForm.onsubmit=e=>{
+e.preventDefault();let value=codeInput.value.trim()
+if(!value){codeInput.focus();return}
+let name=renamePt.value.trim();if(!name){renamePt.focus();return}
+if(name!==selected[2]&&cur.points.some(p=>p!==selected&&p[2]===name)){alert('Такий пікет уже є');return}
+(selected[5]??=[]).push([selected[2],selected[4]??null]);selected[4]=value;selected[2]=name;cur.off=cur.off.filter(x=>x!==value&&cur.points.some(p=>group(p)===x));edit.close();save();refresh();selectPoint(selected)}
+for(let [name,c] of Object.entries({'Чорний':'#202124','Червоний':'#dc2525','Жовтий':'#edbc00','Зелений':'#008948','Блакитний':'#00b6cd','Синій':'#164be0','Пурпуровий':'#cc24ac','Сірий':'#83878b'})){
+let b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.innerHTML='<i></i>';b.firstChild.style.background=c
+b.onclick=()=>{ink=c;for(let el of colors.children)el.classList.toggle('chosen',el===b);paint.firstChild.style.background=c;palette.close();if(cad){syncPen();draw()}}
+colors.append(b)}
+colors.firstChild.click()
+function switchCad(){dismiss();
+if(draft.length&&!confirm('Вийти без завершення побудови?'))return
+let h=map.clientHeight;clearTemp();cad=!cad;radiusRow.hidden=tool.value!=="circle";selected=null;card.hidden=true;draft=[]
+cadBtn.setAttribute('aria-pressed',cad);cadBtn.textContent=cad?'Вийти з CAD':'CAD'
+cadBar.hidden=!cad;info.hidden=cad;swap.hidden=cad
+syncLayer();dy+=(map.clientHeight-h)/2;draw();statusCad()}
+pickTool16.onclick=()=>{
+options16.replaceChildren()
+for(let o of tool.options){
+let b=document.createElement('button');b.textContent=o.textContent;b.setAttribute('aria-pressed',o.selected)
+b.onclick=()=>{menu16.close();if(tool.value!==o.value){tool.value=o.value;changeTool()}pickTool16.textContent=tool.selectedOptions[0].textContent}
+options16.append(b)}
+menu16.showModal()}
+pickTool16.textContent=tool.selectedOptions[0].textContent
+function changeTool(){if(draft.length&&!confirm('Змінити інструмент і скасувати незавершену побудову?')){tool.value=tool.dataset.last||'line';return}tool.dataset.last=tool.value;dismiss();clearTemp();draft=[];radiusRow.hidden=tool.value!=="circle";statusCad();draw()}
+function penProps(){return {style:penStyle.value,mm:+penMM.value,weight:Math.max(.7,5*penMM.value)}}
+function dashOf(style){return ({dash:[9,5],dot:[1,4],center:[12,4,2,4]})[style]||[]}
+function syncPen(){
+let a=penProps();samplePen.setAttribute('stroke',ink);samplePen.setAttribute('stroke-width',a.weight);samplePen.setAttribute('stroke-dasharray',dashOf(a.style).join(' '));samplePen.setAttribute('stroke-linecap','round')
+penRow.hidden=cur.hideCAD||['cut','select'].includes(tool.value)}
+penStyle.onchange=penMM.onchange=()=>{syncPen();draw()}
+function statusCad(msg){syncPen();
+let n=draft.length,t=tool.value
+gradePanel.hidden=t!=='grade'||!!cur.hideCAD
+gradeUnit.value=cur.degrees?'deg':'pct'
+if(t==='grade')gradeValue.textContent=gradeInfo().title
+let hints={line:['Вибери початковий пікет','Вибери кінцевий пікет'],rect:['Вибери перший кут','Вибери протилежний кут'],circle:['Вибери центр кола','Вибери пікет на колі'],arc:['Вибери початок дуги','Вибери точку на дузі','Вибери кінець дуги']}
+let last=n?cur.points[draft[n-1]][2]+' · ':''
+hint.textContent=msg||instructions(t)||last+(hints[t]?.[n]??(!n?'Вибери перший пікет':t==='poly'&&n>=3?'Далі, «Готово» або перша точка для замикання':'Вибери наступний пікет')) 
+finish.disabled=!(t==='poly'&&n>=2||t==='curve'&&n>=3)
+if(t==='circle'&&n===1&&goodRadius())finish.disabled=false
+finish.hidden=!['poly','curve','circle'].includes(t)
+if(!msg&&t==='line'&&!n&&cur.shapes.length)hint.textContent='Виберіть початковий пікет.'
+if(cur.hideCAD)hint.textContent='Креслення приховано у фільтрі'
+else if(t==='select'&&!msg)hint.textContent='Торкнись об’єкта для редагування'
+paint.hidden=['cut','select'].includes(t)
+finish.textContent=t==='cut'?'Розрив':'Готово'
+cutNext.hidden=t!=='cut'||!cutAt||cutOptions.length<2
+if(!cutNext.hidden)cutNext.textContent=(cutOptions.indexOf(cutAt)+1)+'/'+cutOptions.length+' ›'
+if(t==='cut'){finish.hidden=false;finish.disabled=!cutAt}
+if(t==='measure'){finish.hidden=false;finish.textContent='Зберегти';finish.disabled=ruler.length!==2||!len(...ruler)}
+if(t==='grade'){finish.hidden=false;finish.textContent='Зберегти';finish.disabled=ruler.length!==2||ruler.some(p=>!Number.isFinite(p[3]))||!len(...ruler)}
+quickArea.hidden=t!=='area'||!!cur.hideCAD
+if(t==='area'){
+quickUnit.value=cur.unit||'m';let m=n>=3?polygonArea(draft.map(pointOf)):null
+areaLive.textContent=n<3?'Площа · '+n+' з 3 точок':areaText(m)
+finish.hidden=false;finish.disabled=m===null}
+undoBtn.disabled=!n&&!cur.past.length&&!cutAt&&!ruler.length
+redoBtn.disabled=!!(cutAt||ruler.length)||(!redoDraft.length&&(n>0||!cur.future.length))}
+let cutAt=null,ruler=[],redoDraft=[]
+const pointOf=i=>Array.isArray(i)?i:cur.points[i]
+const radiusValue=()=>Number(radiusM.value.trim().replace(',','.'))
+function clearTemp(){if(cutAt)clearTimeout(blinkTimer);cutAt=null;cutOptions=[];ruler=[];redoDraft=[]}
+function record(at,count,items){for(let s of items)s.layer??=cur.layer;
+let old=cur.shapes.splice(at,count,...items)
+cur.past.push({at,old,items});cur.future=[];redoDraft=[];save()}
+function undoCad(){dismiss();
+if(cutAt||ruler.length){cutAt=null;ruler=[]}
+else if(draft.length)redoDraft.push(draft.pop())
+else if(cur.past.length){let e=cur.past.pop();cur.shapes.splice(e.at,e.items.length,...e.old);cur.future.push(e);save()}
+draw();statusCad()}
+function redoCad(){dismiss();
+if(redoDraft.length)draft.push(redoDraft.pop())
+else if(cur.future.length&&!draft.length){let e=cur.future.pop();cur.shapes.splice(e.at,e.old.length,...e.items);cur.past.push(e);save()}
+draw();statusCad()}
+function interpolate(a,b,f){return a.slice(0,2).map((v,i)=>v+(b[i]-v)*f)}
+
+function polygonArea(ps){
+let p=ps.slice()
+if(p.length>1&&!len(p[0],p.at(-1)))p.pop()
+let n=p.length;if(n<3)return null
+let cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+let side=(a,b,c)=>{let v=cross(a,b,c);return Math.abs(v)<1e-9?0:Math.sign(v)}
+let sum=0
+for(let i=0;i<n;i++){
+let a=p[i],b=p[(i+1)%n],prev=p[(i+n-1)%n]
+if(!len(a,b)||(!side(prev,a,b)&&(prev[0]-a[0])*(b[0]-a[0])+(prev[1]-a[1])*(b[1]-a[1])>0))return null
+sum+=cross(p[0],a,b)
+for(let j=i+2;j<n;j++){
+if(i===0&&j===n-1)continue
+let c=p[j],d=p[(j+1)%n]
+if([0,1].some(t=>Math.max(a[t],b[t])<Math.min(c[t],d[t])||Math.min(a[t],b[t])>Math.max(c[t],d[t])))continue
+if(side(a,b,c)*side(a,b,d)<=0&&side(c,d,a)*side(c,d,b)<=0)return null
+}}
+return Math.abs(sum)/2||null}
+function surface(s){
+let p=s.refs.map(pointOf),[a,b]=p
+if(s.t==='rect')return Math.abs((a[0]-b[0])*(a[1]-b[1]))
+if(s.t==='circle')return Math.PI*metrics(s).r**2
+if(s.t==='area'&&p.length>2&&!len(a,p.at(-1)))return polygonArea(p)}
+function areaText(m){
+if(m==null)return 'Перевір контур або перетин сторін'
+let u=cur.unit||'m',v=m/({m:1,s:100,h:10000}[u])
+return v.toLocaleString('uk-UA',{maximumFractionDigits:u==='m'?3:u==='s'?5:7})+({m:' м²',s:' сот.',h:' га'}[u])}
+function units(u){cur.unit=u;save();draw();unitBox.value=quickUnit.value=u;if(chosen)describe(chosen);if(cad)statusCad()}
+function describe(s){if(s.t==="grade"){let g=gradeInfo(s.refs.map(pointOf),s.degrees);summaryCAD.textContent=g.title+" · "+g.text;areaBox.hidden=true;return}
+let a=surface(s),d=metrics(s)
+summaryCAD.textContent=d.text.replace('Довжина ',s.t==='area'&&a!=null?'Периметр ':'Довжина ')
+areaBox.hidden=a===undefined;unitBox.value=cur.unit||'m'
+areaResult.textContent=a===undefined?'':'Площа · '+areaText(a)}
+function finishAction(){if(tool.value==='measure'){
+if(ruler.length!==2||!len(...ruler))return
+let refs=ruler.map(p=>ids.has(p)?ids.get(p):p.slice(0,2)),result=fmt(len(...ruler))
+record(cur.shapes.length,0,[{t:'distance',refs,ink,...penProps()}]);ruler=[];draw();statusCad('Збережено · '+result);return}
+if(tool.value==="grade")return saveGrade();
+if(tool.value==='cut')return doCut()
+if(tool.value!=='area')return commit()
+let area=polygonArea(draft.map(pointOf));if(!area)return
+let refs=[...draft,draft[0]]
+record(cur.shapes.length,0,[{t:'area',refs,ink,...penProps()}]);draft=[];clearTemp();draw();statusCad('Збережено · '+areaText(area))}
+function areaDraft(){
+if(!draft.length)return
+let refs=draft.length>=3?[...draft,draft[0]]:draft
+if(draft.length>=3){
+ctx.save();ctx.beginPath();refs.forEach((i,j)=>ctx[j?'lineTo':'moveTo'](...pos(pointOf(i))))
+ctx.fillStyle='#17191b10';ctx.fill();ctx.restore()}
+geometry({t:'poly',refs,ink},true)}
+let cutOptions=[]
+function cutTap(x,y){
+let list=[]
+cur.shapes.forEach((s,j)=>{
+if(!visibleLab(s)||!['line','poly'].includes(s.t))return
+for(let i=0;i<s.refs.length-1;i++){
+let refs=s.refs.slice(i,i+2),[a,b]=refs.map(pointOf),[l,u]=pos(a),[r,v]=pos(b),dx=r-l,dy=v-u
+let f=Math.max(0,Math.min(1,((x-l)*dx+(y-u)*dy)/(dx*dx+dy*dy)))
+let dist=Math.hypot(x-l-f*dx,y-u-f*dy)
+if(dist<=16)list.push({j,i,refs,dist})
+}})
+clearTimeout(blinkTimer);cutAt=null
+list.sort((a,b)=>a.dist-b.dist)
+if(!list.length){draw();return statusCad('Торкнись відрізка лінії або полілінії')}
+cutOptions=list.filter(o=>o.dist<=list[0].dist+4)
+selectCut(0)}
+function selectCut(i){clearTimeout(blinkTimer);cutAt=cutOptions[i];phase=false;blink();statusCad()}
+function doCut(){
+if(!cutAt)return
+let {i,j}=cutAt,s=cur.shapes[j],r=s.refs,parts=[]
+function add(refs){if(refs.length>1)parts.push({...s,refs,t:refs.length===2?'line':'poly'})}
+if(r.length>2&&!len(pointOf(r[0]),pointOf(r.at(-1))))add([...r.slice(i+1),...r.slice(1,i+1)])
+else{add(r.slice(0,i+1));add(r.slice(i+1))}
+clearTemp();record(j,1,parts);draw();statusCad('Відрізок видалено · ↶ відновити')}
+function measureTap(x,y,hit){
+let a=(x-dx)/k,b=(dy-y)/k
+if(ruler.length===2)ruler=[]
+ruler.push(hit|| (cur.flip?[b,a]:[a,b]));draw();statusCad()}
+function overlay(){
+if(cutAt)geometry({t:'line',refs:cutAt.refs,ink:phase?'#df221b':'#efb900'},false,true)
+let marks=ruler
+if(!marks.length)return
+ctx.save();ctx.strokeStyle=nightMode?'#eee':'#202124';ctx.lineWidth=1.8
+if(marks.length===2){ctx.strokeStyle=nightMode&&ink==="#202124"?"#e5e7eb":ink;ctx.lineWidth=penProps().weight;ctx.setLineDash(dashOf(penStyle.value));ctx.beginPath();ctx.moveTo(...pos(marks[0]));ctx.lineTo(...pos(marks[1]));ctx.stroke();ctx.setLineDash([])}
+for(let p of marks){let [x,y]=pos(p);ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x-11,y);ctx.lineTo(x+11,y);ctx.moveTo(x,y-11);ctx.lineTo(x,y+11);ctx.stroke()}
+ctx.restore()}
+function gradeInfo(pair=ruler,degrees=cur.degrees){
+let [a,b]=pair
+if(!b)return {title:'Ухил і похила відстань',text:a?'Від '+a[2]+' · Вибери кінцевий пікет':'Вибери початковий пікет'}
+let d=len(a,b),head=a[2]+' → '+b[2],text='На плані '+fmt(d)
+if(![a[3],b[3]].every(Number.isFinite))return {title:head,text:text+' · Немає висоти у '+[a,b].filter(p=>!Number.isFinite(p[3])).map(p=>p[2]).join(', ')}
+let dh=b[3]-a[3]
+text+=' · Похила '+fmt(Math.hypot(d,dh))
+if(!d)return {title:'Ухил не визначено · XY збігаються',text}
+let v=degrees?Math.atan2(dh,d)*180/Math.PI:100*dh/d
+return {title:head+' · '+(v>0?'+':'')+v.toFixed(2).replace('.',',')+(degrees?'°':' %'),text}}
+function instructions(t){
+if(t==='grade')return gradeInfo().text
+if(t==='cut')return cutAt?cutAt.refs.map(r=>pointOf(r)[2]||'край').join(' — ')+' · Натисни «Розрив»':'Вибери цілий відрізок лінії або полілінії'
+if(t==='area')return draft.length<3?'Обери щонайменше три пікети по контуру':'Додай пікети або натисни «Готово»'
+if(t==='measure'){
+let [a,b]=ruler
+return !a?'Торкнись двох місць на плані. Поблизу пікета діє прив’язка.':!b?'Початок: '+(a[2]||'план')+' · Вибери кінець':'На плані: '+Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(3)+' м · '+(a[2]||'план')+' → '+(b[2]||'план')}
+if(t==='circle'&&radiusM.value.trim())return goodRadius()?'Радіус '+radiusValue()+' м · '+(draft.length?'Натисни «Готово»':'Вибери центр на пікеті'):'Введи додатний радіус у метрах, наприклад 0,50'
+}
+function goodRadius(){return /^\d*([.,]\d+)?$/.test(radiusM.value.trim())&&radiusValue()>0&&Number.isFinite(radiusValue())}
+function arc3([a,b,c]){
+let x=b[0]-a[0],y=b[1]-a[1],u=c[0]-a[0],v=c[1]-a[1],det=2*(x*v-y*u)
+
+if(Math.abs(det)<1e-10)return null
+let l=x*x+y*y,m=u*u+v*v,ox=(v*l-y*m)/det,oy=(x*m-u*l)/det
+return [a[0]+ox,a[1]+oy,Math.hypot(ox,oy),Math.atan2(-oy,-ox),Math.atan2(v-oy,u-ox),det<0]}
+function commit(){
+let radius=tool.value==='circle'&&draft.length===1?radiusValue():undefined
+let t=tool.value,ps=draft.map(i=>cur.points[i]),msg='Збережено · Вибери перший пікет'
+if(t==='circle'||t==='arc'){
+let r=t==='circle'?radius??Math.hypot(ps[1][0]-ps[0][0],ps[1][1]-ps[0][1]):arc3(ps)[2]
+msg='Радіус '+r.toFixed(3)+' м · '+(t==='circle'?'Вибери центр кола':'Вибери початок дуги')}
+record(cur.shapes.length,0,[{t,ink,refs:draft,radius,...penProps()}]);draft=[];draw();statusCad(msg)}
+function pick(p){if(pickingMap)return takeCalc(p);if(tool.value==='measure')return measureTap(0,0,p);
+if(tool.value==='grade'){if(ruler.length===2)ruler=[];if(ruler[0]===p)return statusCad('Вибери інший пікет');ruler.push(p);draw();statusCad();return}
+redoDraft=[]
+if(tool.value==='circle'&&radiusM.value.trim()){
+if(!goodRadius())return statusCad()
+draft=[ids.get(p)];return commit()}
+let i=ids.get(p),t=tool.value,n=draft.length,a=cur.points[draft[n-1]]
+if(t==='area'){
+
+if(draft.length>=3&&draft[0]===i)return finishAction()
+if(draft.includes(i))return statusCad('Цей пікет уже вибрано')
+draft.push(i);draw();statusCad();return}
+if(a&&a[0]===p[0]&&a[1]===p[1])return statusCad('Вибери іншу точку')
+if(t==='rect'&&a&&(a[0]===p[0]||a[1]===p[1]))return statusCad('Потрібна діагональ прямокутника')
+if(t==='arc'&&n===2&&!arc3([cur.points[draft[0]],a,p]))return statusCad('Точки на одній прямій. Вибери іншу точку')
+
+draft.push(i)
+if((t==='poly'&&n>=3&&i===draft[0])||(t==='arc'&&n===2)||(!['poly','curve','arc'].includes(t)&&n===1))return commit()
+draw();statusCad()}
+function snap(dist){
+if(!hits.length)return statusCad('Тут немає пікета. Торкнися точки зйомки')
+let candidates=hits.filter(p=>dist(p)<=dist(hits[0])+5)
+if(candidates.length===1)return pick(candidates[0])
+choices.replaceChildren()
+for(let p of candidates){let b=document.createElement('button');b.textContent=p[2]+' · '+group(p);b.onclick=()=>{near.close();pick(p)};choices.append(b)}
+near.showModal()}
+function geometry({t,ink,refs,radius,style,weight},preview=false,highlight=false){
+let ps=refs.map(i=>pos(pointOf(i))),[a,b]=ps
+if(!a)return
+ctx.save();ctx.strokeStyle=nightMode&&ink==="#202124"?"#e5e7eb":ink;ctx.lineWidth=highlight?Math.max(3.4,(weight||1.7)+1):weight||1.7;ctx.setLineDash(dashOf(style));ctx.lineCap='round';ctx.lineJoin='round'
+if(preview)ctx.setLineDash(dashOf(penStyle.value))
+let path=new Path2D()
+if(t==='circle'&&(b||radius))path.arc(...a,radius!=null?radius*k:Math.hypot(b[0]-a[0],b[1]-a[1]),0,2*Math.PI)
+else if(t==='rect'&&b)path.rect(...a,b[0]-a[0],b[1]-a[1])
+else if(t==='arc'&&ps.length===3){let args=arc3(ps);if(args)path.arc(...args)}
+else{path.moveTo(...a)
+for(let i=1;i<ps.length;i++){
+let q=ps[i-1],r=ps[i],s=ps[i-2]||q,z=ps[i+1]||r
+if(t==='curve')path.bezierCurveTo(q[0]+(r[0]-s[0])/6,q[1]+(r[1]-s[1])/6,r[0]-(z[0]-q[0])/6,r[1]-(z[1]-q[1])/6,...r)
+else path.lineTo(...r)}}
+if(t==='area'&&!highlight){
+path.closePath()
+let span=screenArea(ps)
+if(span>=64){
+ctx.save();ctx.clip(path);ctx.globalAlpha=.38;ctx.lineWidth=.85;ctx.strokeStyle=nightMode&&ink==="#202124"?"#e5e7eb":ink
+let gap=Math.max(9,Math.min(22,Math.sqrt(span)/6)),w=map.clientWidth,h=map.clientHeight
+ctx.beginPath()
+for(let x=(ps[0][0]+ps[0][1])%gap-gap;x<w+h;x+=gap){ctx.moveTo(x,0);ctx.lineTo(x-h,h)}
+ctx.stroke();ctx.restore()}}
+ctx.stroke(path)
+if(preview){ctx.setLineDash([]);for(let p of ps){ctx.beginPath();ctx.arc(...p,7,0,2*Math.PI);ctx.stroke()}}
+ctx.restore();return path}
+const kinds={distance:'Відстань',grade:"Ухил",line:'Відрізок',area:'Площа',poly:'Полілінія',circle:'Коло',arc:'Дуга',rect:'Прямокутник',curve:'Сплайн'}
+let chosen=null,alternatives=[],blinkTimer,phase=false,paths=[],dimBoxes=[],tempColor
+const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+const fmt=x=>x.toFixed(3).replace('.',',')+' м'
+function metrics(s){
+let p=s.refs.map(pointOf),[a,b]=p,parts=[],total=0
+if(s.t==='circle'){let r=s.radius??len(a,b);return {r,text:'R '+fmt(r)+' · Ø '+fmt(2*r)}}
+if(s.t==='arc'){let [x,y,r,u,v,neg]=arc3(p),da=((neg?-1:1)*(v-u)+2*Math.PI)%(2*Math.PI)
+return {r,text:'R '+fmt(r)+' · Дуга '+fmt(da*r),mid:[x+r*Math.cos(u+(neg?-1:1)*da/2),y+r*Math.sin(u+(neg?-1:1)*da/2)]}}
+if(s.t==='rect')p=[a,[a[0],b[1]],b,[b[0],a[1]],a]
+for(let i=1;i<p.length;i++){
+let l=p[i-1],r=p[i],d=len(l,r),mid=interpolate(l,r,.5)
+if(s.t==='curve'){
+let prev=l,z=p[i+1]||r,q=p[i-2]||l;d=0
+for(let j=1;j<=48;j++){let t=j/48,u=1-t,c=[0,1].map(m=>l[m]*(u*u*u+3*u*u*t)+r[m]*(3*u*t*t+t*t*t)+.5*u*u*t*(r[m]-q[m])-.5*u*t*t*(z[m]-l[m]))
+if(j===24)mid=c;d+=len(c,prev);prev=c}}
+total+=d;parts.push({l,r,d,mid})}
+return {parts,text:s.t==='rect'?fmt(parts[0].d)+' × '+fmt(parts[1].d):(s.t==='curve'?'Довжина ≈ ':'Довжина ')+fmt(total)}}
+function screenArea(ps){
+let [x,y]=ps[0],a=0
+for(let i=1;i<ps.length;i++)a+=(ps[i-1][0]-x)*(ps[i][1]-y)-(ps[i][0]-x)*(ps[i-1][1]-y)
+return Math.abs(a)/2}
+function dimension(s,focus){
+let m=metrics(s)
+function tag(x,y,value,theta,span){
+if(x<0||x>map.clientWidth||y<0||y>map.clientHeight)return
+ctx.save();let size=Math.min(12,Math.max(10,span/9));ctx.font='bold '+size+'px Arial';let w=ctx.measureText(value).width+6;if(span<w+10){ctx.restore();return}
+if(Math.cos(theta)<0)theta+=Math.PI
+let dx=Math.abs(Math.cos(theta))*w/2+Math.abs(Math.sin(theta))*8,dy=Math.abs(Math.sin(theta))*w/2+Math.abs(Math.cos(theta))*8
+if(x<dx||x>map.clientWidth-dx||y<dy||y>map.clientHeight-dy||dimBoxes.some(([a,b,c,d])=>x+dx>a&&x-dx<c&&y+dy>b&&y-dy<d)){ctx.restore();return}
+dimBoxes.push([x-dx,y-dy,x+dx,y+dy])
+ctx.translate(x,y);ctx.rotate(theta);ctx.fillStyle=nightMode?'#16181af0':focus?'#fff6ce':'#fffffff0';ctx.fillRect(-w/2,-7,w,14);ctx.fillStyle=nightMode?'#fff':'#17191b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(value,0,0);ctx.restore()}
+if(s.t==='area'){
+let ps=s.refs.map(i=>pos(pointOf(i))),span=screenArea(ps)
+if(span<1200)return
+let label=areaText(screenArea(s.refs.map(pointOf))),width=ctx.measureText(label).width+24
+function spans(y){
+let xs=[],pairs=[]
+for(let j=1;j<ps.length;j++){
+let [x1,y1]=ps[j-1],[x2,y2]=ps[j]
+if((y1>y)!==(y2>y))xs.push(x1+(x2-x1)*(y-y1)/(y2-y1))}
+xs.sort((a,b)=>a-b)
+for(let j=1;j<xs.length;j+=2)pairs.push([Math.max(0,xs[j-1]),Math.min(map.clientWidth,xs[j])])
+return pairs}
+let [x,y]=pos(centerOf(s.refs.map(pointOf)))
+if([y-9,y,y+9].every(v=>spans(v).some(([a,b])=>a<=x-width/2&&b>=x+width/2)))tag(x,y,label,0,Math.max(110,width+15))
+return}
+if(m.r!=null){let [x,y]=pos(m.mid||pointOf(s.refs[0]));tag(x,y-(m.mid?11:Math.min(18,m.r*k/2+10)),'R '+fmt(m.r),0,m.mid?len(pos(pointOf(s.refs[0])),pos(pointOf(s.refs[2]))):2*m.r*k);return}
+for(let part of m.parts){let [x,y]=pos(part.mid),a=pos(part.l),b=pos(part.r),t=Math.atan2(b[1]-a[1],b[0]-a[0])
+if(Math.cos(t)<0)t+=Math.PI
+tag(x+Math.sin(t)*11,y-Math.cos(t)*11,s.t==='grade'?gradeLabel(s):(s.t==='curve'?'≈ ':'')+fmt(part.d),t,len(a,b))}}
+function dismiss(){clearTimeout(blinkTimer);chosen=null;alternatives=[];inspect.hidden=true}
+function blink(){
+phase=!phase;draw()
+if((chosen||cutAt)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)blinkTimer=setTimeout(blink,phase?1000:2000)}
+function chooseObj(s,y){
+clearTimeout(blinkTimer);chosen=s;selected=null;card.hidden=true
+inspect.hidden=false;if(y!=null)inspect.classList.toggle('high',y>map.clientHeight*.56)
+kind.textContent=kinds[s.t];describe(s)
+moreObj.hidden=alternatives.length<2;moreObj.textContent=(alternatives.indexOf(s)+1)+' / '+alternatives.length+' ›'
+phase=false;blink()}
+function cycleObj(){chooseObj(alternatives[(alternatives.indexOf(chosen)+1)%alternatives.length])}
+function under(x,y){
+ctx.save();ctx.resetTransform();ctx.lineCap='round';ctx.lineJoin='round'
+let results=[]
+for(let [s,path] of paths){for(let width of [6,14,26]){ctx.lineWidth=width;if(ctx.isPointInStroke(path,x,y)){results.push({s,width});break}}}
+if(!results.length)for(let [s,path] of paths)if(s.t==='area'&&ctx.isPointInPath(path,x,y))results.push({s,width:30})
+ctx.restore();return results.reverse().sort((a,b)=>a.width-b.width).map(o=>o.s)}
+function toggleCadLayer(){cutAt=null;
+cur.hideCAD=!cadVisible.checked;dismiss();save();syncLayer();draw();statusCad()}
+function syncLayer(){
+cadVisible.checked=!cur.hideCAD;tools.hidden=!!cur.hideCAD;showCadAgain.hidden=!cur.hideCAD;radiusRow.hidden=!!cur.hideCAD||tool.value!=='circle'}
+function removeShape(){
+confirmBox.close();let i=cur.shapes.indexOf(chosen);if(i<0)return
+dismiss();record(i,1,[]);draw();if(cad)statusCad('Видалено · ↶ відновити')}
+function editShape(){
+let s=chosen;tempColor=s.ink;editKind.textContent=kinds[s.t];errorCAD.textContent=''
+swatches.replaceChildren()
+for(let c of colors.children){
+let b=document.createElement('button'),color=c.firstChild.style.backgroundColor;b.title=c.title;b.setAttribute('aria-label',c.title);b.style.backgroundColor=color
+let probe=document.createElement('i');probe.style.backgroundColor=tempColor;b.classList.toggle('chosen',probe.style.backgroundColor===color)
+b.onclick=()=>{tempColor=color;for(let item of swatches.children)item.classList.toggle('chosen',item===b)}
+swatches.append(b)}
+sizeEdit.hidden=s.t!=='circle';if(!sizeEdit.hidden){newRadius.value=String(+metrics(s).r.toFixed(8)).replace('.',',');newRadius.defaultValue=newRadius.value}
+stylesFor(s);anchorRows(s);shapeForm.showModal()}
+function anchorRows(s){anchors.replaceChildren()
+let closed=['area','poly'].includes(s.t)&&sameRef(s.refs[0],s.refs.at(-1))
+s.refs.forEach((ref,j)=>{
+if((s.t==='circle'&&j>0)||(closed&&j===s.refs.length-1))return
+let label=document.createElement('label');label.textContent=s.t==='circle'?'Центр':'Точка '+(j+1)
+let sel=document.createElement('select');sel.dataset.index=j
+if(Array.isArray(ref))sel.add(new Option('Вільна вершина',''))
+cur.points.forEach((p,i)=>sel.add(new Option(p[2],i)))
+sel.value=Array.isArray(ref)?'':String(ref);label.append(sel)
+if(['poly','area','line','curve'].includes(s.t)){
+for(let op of ['+','−']){let b=document.createElement('button');b.textContent=op;b.type='button';b.onclick=()=>vertexLab(j,op==='+');label.append(b)}}
+anchors.append(label)})}
+function applyShape(){
+let old=chosen,s={...old,refs:old.refs.slice(),ink:tempColor,layer:shapeLayer.value,style:lineType.value,mm:+lineWeight.value,weight:Math.max(.7,+lineWeight.value*5)}
+let refs=Array.from(anchors.querySelectorAll('select'),sel=>sel.value===''?old.refs[sel.dataset.index]:+sel.value)
+if(s.t==='circle')s.refs[0]=refs[0];else s.refs=refs
+if(s.t==='line'&&refs.length>2)s.t='poly'
+if(['area','poly'].includes(old.t)&&sameRef(old.refs[0],old.refs.at(-1)))s.refs.push(s.refs[0])
+if(s.t==='curve'&&s.refs.length<3){errorCAD.textContent='Потрібно три вершини';return}
+if(s.t==='circle'&&(newRadius.value!==newRadius.defaultValue||s.refs[0]!==old.refs[0])){
+let v=newRadius.value.trim().replace(',','.')
+if(!/^\d*\.?\d+$/.test(v)||!(+v>0)||!Number.isFinite(+v)){errorCAD.textContent='Введи додатний радіус у метрах';return}
+s.radius=+v;s.refs.length=1}
+let p=s.refs.map(pointOf)
+if(s.t==='grade'&&p.some(q=>!Number.isFinite(q[3]))){errorCAD.textContent='Для ухилу потрібні обидві висоти';return}
+if(s.t==='area'&&!polygonArea(p)||p.some((a,i)=>i&&len(a,p[i-1])===0)||s.t==='arc'&&!arc3(p)||s.t==='rect'&&p[0].slice(0,2).some((v,i)=>v===p[1][i])){
+errorCAD.textContent='Перевір прив’язку. З цих точок фігура не будується.';return}
+cur.mask=cur.mask.filter(v=>v!==s.layer);shapeForm.close();record(cur.shapes.indexOf(old),1,[s]);alternatives=[s];chooseObj(s);if(cad)statusCad('Зміни збережено')}
+const layerOf=s=>s.layer||'0',visibleLab=s=>!cur.mask.includes(layerOf(s))
+let pickingMap=null
+function mapCalc(){
+let n=pickLab.querySelectorAll('select').length
+pickingMap={n,ids:[]};lab.close();dismiss();selected=null;card.hidden=true;pickMsg.hidden=false;draw();updateMapHint()}
+function updateMapHint(){
+let fields=pickLab.querySelectorAll('label')
+mapHint.textContent=(pickingMap.ids.length+1)+' / '+pickingMap.n+' · '+fields[pickingMap.ids.length].firstChild.textContent}
+function stopMap(){pickingMap=null;pickMsg.hidden=true;draw()}
+function takeCalc(p){
+let j=ids.get(p)
+pickingMap.ids.push(j)
+if(pickingMap.ids.length===pickingMap.n){
+pickLab.querySelectorAll('select').forEach((s,i)=>s.value=pickingMap.ids[i])
+stopMap();computeLab();lab.showModal()
+}else{updateMapHint();draw()}}
+function renderPicked(){
+if(!pickingMap)return
+ctx.save();ctx.strokeStyle='#167154';ctx.lineWidth=2
+for(let i of pickingMap.ids){ctx.beginPath();ctx.arc(...pos(cur.points[i]),8,0,2*Math.PI);ctx.stroke()}ctx.restore()}
+function centerOf(ps){
+let [ox,oy]=ps[0],x=0,y=0,a=0
+for(let j=1;j<ps.length;j++){
+let [p,q]=ps[j-1],[r,s]=ps[j],v=(p-ox)*(s-oy)-(r-ox)*(q-oy)
+a+=v;x+=(p+r-2*ox)*v;y+=(q+s-2*oy)*v}
+let m=[ox+x/(3*a),oy+y/(3*a)]
+let intervals=y=>{let xs=[]
+for(let i=1;i<ps.length;i++){let [l,t]=ps[i-1],[r,b]=ps[i];if((t>y)!==(b>y))xs.push(l+(r-l)*(y-t)/(b-t))}
+xs.sort((a,b)=>a-b);let pairs=[];for(let j=1;j<xs.length;j+=2)pairs.push([xs[j-1],xs[j]]);return pairs}
+if(intervals(m[1]).some(([l,r])=>m[0]>=l&&m[0]<=r))return m
+let h=ps.map(p=>p[1]),low=Math.min(...h),high=Math.max(...h),best=0
+for(let i=1;i<20;i++){let y=low+(high-low)*i/20;for(let [l,r] of intervals(y))if(r-l>best){m=[(l+r)/2,y];best=r-l}}
+return m}
+function saveGrade(){
+let [a,b]=ruler
+if(!b||![a[3],b[3]].every(Number.isFinite)||!len(a,b))return
+record(cur.shapes.length,0,[{t:'grade',ink,refs:ruler.map(p=>ids.get(p)),degrees:!!cur.degrees,...penProps()}])
+ruler=[];draw();statusCad('Ухил і похилу відстань збережено')}
+function gradeLabel(s){let v=gradeInfo(s.refs.map(pointOf),s.degrees);return v.title.split(' · ').at(-1)+' · '+v.text.split(' · ').at(-1)}
+function layerFor(p){return p[6]||'0'}
+function changeLayerPt(){let p=selected;p[6]=ptLayer.value;cur.mask=cur.mask.filter(x=>x!==p[6]);save();refresh();selectPoint(p)}
+function assignGroup(){
+let g=batchGroup.value,l=activeLayer.value,n=cur.points.filter(p=>group(p)===g)
+if(!confirm('Перенести '+n.length+' пікетів групи '+g+' на шар '+l+'?'))return
+for(let p of n)p[6]=l
+save();refresh();layerList()}
+
+function scaleLab(){
+let step=10**Math.floor(Math.log10(100/k)),m=[5,2,1].map(v=>v*step).find(v=>v*k<=101)||step
+barLab.style.width=m*k+'px';barLab.textContent=m.toLocaleString('uk-UA',{maximumSignificantDigits:3})+' м'}
+function setOptions(sel,values,value){
+sel.replaceChildren();for(let item of values)sel.add(new Option(item,item));if(value!=null)sel.value=value}
+function layerList(){setOptions(batchGroup,[...new Set(cur.points.map(group))]);
+setOptions(activeLayer,cur.layers,cur.layer);layerListBox.replaceChildren()
+for(let name of cur.layers){
+let row=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=!cur.mask.includes(name)
+box.onchange=()=>{if(box.checked)cur.mask=cur.mask.filter(x=>x!==name);else{if(name===cur.layer){box.checked=true;return alert('Спершу вибери інший активний шар')}cur.mask.push(name)}save();refresh()}
+row.append(box,name+" · "+cur.points.filter(p=>layerFor(p)===name).length+" пік. · "+' · '+cur.shapes.filter(s=>layerOf(s)===name).length);layerListBox.append(row);if(name!=="0"){let rename=document.createElement("button");rename.type="button";rename.textContent="Перейменувати";rename.onclick=()=>renameLayer(name);layerListBox.append(rename)}}}
+function renameLayer(old){
+let n=prompt("Нова назва шару",old)?.trim();if(!n||n===old)return
+if(cur.layers.includes(n))return alert('Назва зайнята')
+for(let p of cur.points)if(p[6]===old)p[6]=n;cur.layers=cur.layers.map(v=>v===old?n:v);cur.mask=cur.mask.map(v=>v===old?n:v)
+if(cur.layer===old)cur.layer=n
+for(let s of [...cur.shapes,...cur.past.concat(cur.future).flatMap(e=>[...e.old,...e.items])])if(s.layer===old)s.layer=n
+save();layerList();draw()}
+function addLayer(){let v=layerName.value.trim();if(!v||cur.layers.includes(v))return alert('Потрібна унікальна назва');cur.layers.push(v);cur.layer=v;layerName.value='';save();layerList()}
+function pageLab(i){
+[workLab,layerLab,exportLab].forEach((el,j)=>{el.hidden=j!==i;lab.querySelectorAll('.tabs button')[j].setAttribute('aria-pressed',i===j)})
+if(i===1)layerList();if(i===0)labInputs();axesNote.textContent='DXF у метрах · X AutoCAD = Y зйомки, Y AutoCAD = X зйомки. Зараз видно '+shown.length+' із '+cur.points.length+' пікетів.'}
+function openLab(){dismiss();draw();pageLab(0);lab.showModal()}
+let pendingLab
+function labInputs(){
+let op=operation.value;chooseMap.hidden=op==="join";pickLab.replaceChildren()
+azBox.hidden=op!=='az';azVal.value=''
+let fields={az:['A · Станція','B · Орієнтир','C · Ціль'],offset:['Точка','Початок','Кінець'],angle:['А','Вершина В','С'],cross:['А','В','С','D'],join:['Перший','Другий']}[op]||['Від А','До В']
+fields.forEach((title,i)=>{
+let label=document.createElement('label'),s=document.createElement('select');label.append(title,s)
+if(op==='join')cur.shapes.forEach((o,j)=>{if(['line','poly'].includes(o.t)&&visibleLab(o))s.add(new Option('#'+(j+1)+' '+o.refs.map(a=>pointOf(a)[2]||'•').join('–'),j))})
+else cur.points.forEach((p,j)=>s.add(new Option(p[2]+' · '+group(p),j)))
+s.selectedIndex=Math.min(i,s.options.length-1);s.onchange=computeLab;pickLab.append(label)})
+computeLab()}
+const north=p=>p[cur.flip?0:1],east=p=>p[cur.flip?1:0]
+function computeLab(){
+pendingLab=null;actionLab.hidden=true;resultLab.textContent=calcLab()}
+function calcLab(){
+let op=operation.value,ix=[...pickLab.querySelectorAll('select')].map(s=>+s.value),[i,j]=ix
+if(op==='join'){
+let u=cur.shapes[i],v=cur.shapes[j]
+if(!u||!v||i===j)return 'Вибери два різні об’єкти зі спільним кінцем.'
+for(let a of [u.refs,u.refs.slice().reverse()])for(let b of [v.refs,v.refs.slice().reverse()])if(a.at(-1)===b[0]&&a[0]!==a.at(-1)&&b[0]!==b.at(-1)){
+pendingLab={join:true,i,j,shape:{...u,t:'poly',refs:a.concat(b.slice(1))}}
+actionLab.hidden=false;actionLab.textContent='Об’єднати';return 'Збережеться стиль та шар першого об’єкта.'}
+return 'Потрібен спільний кінцевий пікет двох незамкнених ліній.'}
+if(ix.some((_,j)=>pickLab.querySelectorAll('select')[j].selectedIndex<0))return 'Вибери пікети.'
+let [a,b,c,d]=ix.map(i=>cur.points[i]),posLab,info=''
+const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]],dot=(u,v)=>u[0]*v[0]+u[1]*v[1],cross=(u,v)=>u[0]*v[1]-u[1]*v[0],degrees=r=>(r*180/Math.PI).toFixed(5)+'°'
+if(op==='height')return [a[3],b[3]].every(Number.isFinite)?'ΔZ = '+(b[3]>a[3]?'+':'')+fmt(b[3]-a[3]):'Бракує висоти пікета'
+if(op!=='offset'&&!len(a,b))return 'Перші дві точки збігаються в плані.'
+if(op==='az'){
+if(!len(a,c))return 'Ціль збігається зі станцією.'
+let raw=azVal.value.trim().replace(',','.'),base=Number(raw)
+if(!/^\d+(\.\d+)?$/.test(raw)||base<0||base>=360)return 'Вкажи відомий азимут A → B від 0 до 360° (без 360°).'
+let angle=p=>Math.atan2(east(p)-east(a),north(p)-north(a))*180/Math.PI
+let result=Math.round(((base+angle(c)-angle(b)+720)%360)*1e5)/1e5%360
+return 'Азимут '+a[2]+' → '+c[2]+' = '+result.toFixed(5).replace('.',',')+'°\nЗа орієнтиром '+b[2]+' · у площині зйомки'}
+if(op==='bearing')return (cur.grid?'Від півночі сітки':'Умовно від +X, орієнтацію не підтверджено')+' за годинниковою стрілкою\nα = '+degrees((Math.atan2(east(b)-east(a),north(b)-north(a))+2*Math.PI)%(2*Math.PI))+' · '+fmt(len(a,b))
+if(op==='angle'){if(!len(b,c))return 'Нульова сторона';let u=vec(b,a),v=vec(b,c);return '∠ ABC = '+degrees(Math.atan2(Math.abs(cross(u,v)),dot(u,v)))}
+if(op==='mid'){posLab=interpolate(a,b,.5);info='Половина · '+fmt(len(a,b)/2)}
+if(op==='offset'){
+let u=vec(b,c);if(!len(b,c))return 'Нульовий відрізок'
+let t=dot(vec(b,a),u)/dot(u,u);posLab=interpolate(b,c,Math.max(0,Math.min(1,t)))
+info=(t<=0||t>=1?'До ближчого кінця':'Перпендикуляр')+' · '+fmt(len(a,posLab))}
+if(op==='cross'){
+let u=vec(a,b),v=vec(c,d),w=vec(a,c),det=cross(u,v)
+if(Math.abs(det)<1e-10)return 'Немає єдиної точки перетину.'
+let t=cross(w,v)/det,f=cross(w,u)/det
+if(t<0||t>1||f<0||f>1)return 'Відрізки не перетинаються.'
+posLab=interpolate(a,b,t);info='Перетин у плані'}
+let found=cur.points.find(q=>len(q,posLab)<1e-7)
+if(!found){pendingLab={p:posLab};actionLab.hidden=false;actionLab.textContent='Додати розрахований пікет'}
+return info+'\nX '+fmt(north(posLab))+' · Y '+fmt(east(posLab))+'\n'+(found?'Збіг із '+found[2]:'Код CALC · без висоти')}
+function applyLab(){
+let z=pendingLab;if(!z)return
+if(z.join){let next=cur.shapes.slice();next[z.i]=z.shape;next.splice(z.j,1);record(0,cur.shapes.length,next);lab.close();draw();if(cad)statusCad();return}
+let n=1;while(cur.points.some(p=>p[2]==='CALC'+n))n++
+let p=[...z.p,'CALC'+n,null,'CALC'];ids.set(p,cur.points.length);cur.points.push(p);cur.off=cur.off.filter(x=>x!=='CALC');save();lab.close();refresh();hits=[p];selectPoint(p)}
+function stylesFor(s){setOptions(shapeLayer,cur.layers,layerOf(s));lineWeight.value=s.mm||.25;lineType.value=s.style||'solid'}
+function vertexLab(j,add){
+let selects=[...anchors.querySelectorAll('select')],refs=selects.map(sel=>sel.value===''?chosen.refs[+sel.dataset.index]:+sel.value)
+let closed=sameRef(chosen.refs[0],chosen.refs.at(-1))
+if(add){let candidates=cur.points.map((p,i)=>i).filter(i=>i!==refs[j]&&i!==refs[j+1]&&(!closed||i!==refs[0]));if(!candidates.length)return alert('Немає іншого пікета');refs.splice(j+1,0,candidates[0])}
+else{if(refs.length<=(closed?3:2))return alert('Замало вершин');refs.splice(j,1)}
+if(closed)refs.push(refs[0]);anchorRows({...chosen,refs});if(add)anchors.querySelectorAll('select')[j+1].focus()}
+function importCols(txt){
+let lines=txt.split(/\r\n?|\n/).filter(s=>s.trim()&&!s.trim().startsWith('#')).slice(0,6)
+exampleLab.textContent=lines.slice(0,2).join('\n');colLab.replaceChildren();sep.value='auto'
+let count=Math.max(3,...lines.map(s=>fields(s,'auto').length))
+let header=fields(lines[0]||'','auto').map(v=>v.trim().toLowerCase())
+let byHeader=header.includes('x')&&header.includes('y')
+let defaults=byHeader?[/^(id|name|назва|номер|пікет|point|no|№)$/, /^x$/, /^y$/, /^(z|h|висота)$/, /^(код|code)$/].map(re=>header.findIndex(v=>re.test(v))+1):[1,2,3,count>=4?4:0,0]
+if(!defaults[0])defaults[0]=1
+skipHeader.checked=byHeader
+let inputs=['Назва','X · вгору','Y · праворуч','Z · висота','Код'].map((t,i)=>{
+let l=document.createElement('label'),s=document.createElement('select')
+if(i===3)s.add(new Option('Без висоти',0))
+if(i===4){s.add(new Option('З назви',0));s.add(new Option('Без коду',-1))}
+for(let j=1;j<=Math.max(20,count);j++)s.add(new Option(i===4?'З колонки '+j:j,j))
+s.value=defaults[i];l.append(t,s);colLab.append(l);s.onchange=previewCols;return s})
+function getCols(){let v=inputs.map(s=>+s.value);v.sep=sep.value;v.skip=skipHeader.checked;return v}
+function previewCols(){
+let v=getCols(),set=v.filter(x=>x>0),dup=set.length!==new Set(set).size
+
+let sample=parse(lines.join('\n'),v)
+parsed.textContent=dup?'Одну колонку вибрано двічі':('Назва | X | Y | Z | Код\n'+sample.points.slice(0,3).map(p=>[p[2],p[0],p[1],Number.isFinite(p[3])?p[3]:'—',group(p)].join(' | ')).join('\n')+(sample.bad.length?'\nПропусків у зразку: '+sample.bad.length:'')+(sample.invalidZ.length?'\nПеревір колонку Z':''))
+layoutLab.querySelector('.dark').disabled=dup}
+skipHeader.onchange=previewCols;sep.onchange=previewCols;previewCols()
+return new Promise(resolve=>{layoutLab.returnValue='';layoutLab.onclose=()=>resolve(layoutLab.returnValue==='ok'?getCols():null);layoutLab.showModal()})}
+function downloadFile(ext,data,type){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=cur.name.replace(/[^а-яіїєґa-z0-9._-]+/gi,'_')+'.'+ext;let host=type==='application/pdf'?pdfNote:document.querySelector('dialog[open]')||document.body;host.append(a);a.click();if(type!=='application/pdf')a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),300000);return a}
+function exportSet(){let all=scopeLab.value==='all';return [all?cur.points:shown,all?cur.shapes:cur.hideCAD?[]:cur.shapes.filter(visibleLab)]}
+function writeTxt(){
+let [pts]=exportSet();downloadFile('txt','\ufeff'+pts.map(p=>[p[2],north(p),east(p),Number.isFinite(p[3])?p[3]:'',group(p)].join('\t')).join('\r\n'),'text/plain;charset=utf-8')}
+function writeDxf(){
+let [pts,shapes]=exportSet(),out=[],layers=new Map(),used=new Set(['0'])
+function lname(key){if(layers.has(key))return layers.get(key)
+let base=key.replace(/[^a-zа-яіїєґ0-9_-]/gi,'_').slice(0,25),name=base,n=1
+while(used.has(name.toUpperCase()))name=base+'_'+n++
+used.add(name.toUpperCase());layers.set(key,name);return name}
+for(let p of pts)lname('P_'+layerFor(p)+'_'+group(p));for(let s of shapes)lname('C_'+layerOf(s))
+function w(...a){out.push(...a)}
+let xy=p=>[east(p),north(p)],coord=(p,z=0)=>[10,p[0],20,p[1],30,z]
+let bound=bounds(pts,shapes);if(!bound)return alert('Немає даних для експорту')
+let [x0,y0,x1,y1]=bound
+let textH=+dxfSize.value
+let vh=Math.max(y1-y0,x1-x0)*1.18
+let cx=(x0+x1)/2,cy=(y0+y1)/2
+w(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$DWGCODEPAGE',3,'ANSI_1251',9,'$PDMODE',70,0,9,'$EXTMIN',...coord([x0,y0]),9,'$EXTMAX',...coord([x1,y1]),9,'$LIMMIN',10,x0,20,y0,9,'$LIMMAX',10,x1,20,y1,0,'ENDSEC',0,'SECTION',2,'TABLES',0,'TABLE',2,'VPORT',70,1,0,'VPORT',2,'*ACTIVE',70,0,10,0,20,0,11,1,21,1,12,cx,22,cy,13,0,23,0,14,1,24,1,15,1,25,1,16,0,26,0,36,1,17,0,27,0,37,0,40,vh,41,1.3,42,50,43,0,44,0,50,0,51,0,71,0,72,100,73,1,74,3,75,0,76,0,77,0,78,0,0,'ENDTAB',0,'TABLE',2,'LTYPE',70,4)
+for(let [nm,pat] of [['CONTINUOUS',[]],['DASHED',[1,-.5]],['DOTTED',[.05,-.3]],['CENTER',[2,-.4,.25,-.4]]]){
+w(0,'LTYPE',2,nm,70,0,3,nm,72,65,73,pat.length,40,pat.reduce((r,x)=>r+Math.abs(x),0));for(let n of pat)w(49,n)}
+w(0,'ENDTAB',0,'TABLE',2,'LAYER',70,used.size)
+for(let l of ['0',...layers.values()])w(0,'LAYER',2,l,70,0,62,7,6,'CONTINUOUS')
+w(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'ENTITIES')
+for(let p of pts){let l=lname('P_'+layerFor(p)+'_'+group(p)),z=Number.isFinite(p[3])?p[3]:0
+w(0,'POINT',8,l,...coord(xy(p),z))
+let [x,y]=xy(p)
+w(0,'TEXT',8,l,...coord([x+textH*.6,y+textH*.45],z),40,textH,1,p[2])
+}
+let pen=document.createElement('canvas').getContext('2d')
+for(let s of shapes){
+let ps=s.refs.map(i=>xy(pointOf(i))),[a,b]=ps,l=lname('C_'+layerOf(s));pen.fillStyle=s.ink
+let attrs=[8,l,62,({'#dc2525':1,'#edbc00':2,'#008948':3,'#00b6cd':4,'#164be0':5,'#cc24ac':6,'#83878b':8})[pen.fillStyle]||7,6,({dash:'DASHED',dot:'DOTTED',center:'CENTER'})[s.style]||'CONTINUOUS']
+if(s.t==='circle'){w(0,'CIRCLE',...attrs,...coord(a),40,metrics(s).r);continue}
+if(s.t==='arc'){let [x,y,r,u,v,rev]=arc3(ps);if(rev)[u,v]=[v,u];w(0,'ARC',...attrs,...coord([x,y]),40,r,50,(u*180/Math.PI+360)%360,51,(v*180/Math.PI+360)%360);continue}
+if(s.t==='line'||s.t==='grade'||s.t==='distance'){w(0,'LINE',...attrs,...coord(a),11,b[0],21,b[1],31,0);continue}
+if(s.t==='rect')ps=[a,[a[0],b[1]],b,[b[0],a[1]],a]
+if(s.t==='curve'){let sampled=[a];for(let i=1;i<ps.length;i++){
+let q=ps[i-2]||ps[i-1],r=ps[i-1],v=ps[i],z=ps[i+1]||v
+for(let j=1;j<=32;j++){let t=j/32,u=1-t;sampled.push([0,1].map(k=>r[k]*(u*u*u+3*u*u*t)+v[k]*(3*u*t*t+t*t*t)+.5*u*u*t*(v[k]-q[k])-.5*u*t*t*(z[k]-r[k])))}}ps=sampled}
+let closed=!len(ps[0],ps.at(-1));if(closed)ps.pop()
+w(0,'POLYLINE',...attrs,66,1,...coord([0,0]),70,closed?1:0)
+for(let p of ps)w(0,'VERTEX',8,l,...coord(p),70,0)
+w(0,'SEQEND',8,l)}
+w(0,'ENDSEC',0,'EOF')
+let decoder=new TextDecoder('windows-1251'),enc=new Map(Array.from({length:256},(_,i)=>[decoder.decode(Uint8Array.of(i)),i]))
+let str=out.map(x=>typeof x==='number'&&String(x).includes('e')?x.toFixed(10):x).join('\r\n')+'\r\n'
+downloadFile('dxf',Uint8Array.from([...str],c=>enc.get(c)??63),'application/dxf')}
+
+let crop=null,drag=null,whole,scene,miniScale
+const plane=p=>[east(p),north(p)]
+function outline(s){
+let ps=s.refs.map(i=>plane(pointOf(i))),[a,b]=ps
+if(s.t==='rect')return [a,[a[0],b[1]],b,[b[0],a[1]],a]
+if(s.t==='circle'||s.t==='arc'){
+let [x,y,r,u,v,rev]=s.t==='circle'?[...a,metrics(s).r,0,Math.PI*2,false]:arc3(ps)
+let sweep=v-u;if(rev&&sweep>0)sweep-=2*Math.PI;if(!rev&&sweep<0)sweep+=2*Math.PI
+return Array.from({length:361},(_,i)=>[x+r*Math.cos(u+sweep*i/360),y+r*Math.sin(u+sweep*i/360)])}
+if(s.t==='curve'){
+let pts=[a];for(let i=1;i<ps.length;i++){let q=ps[i-2]||ps[i-1],r=ps[i-1],v=ps[i],z=ps[i+1]||v
+for(let j=1;j<=48;j++){let t=j/48,u=1-t;pts.push([0,1].map(k=>r[k]*(u*u*u+3*u*u*t)+v[k]*(3*u*t*t+t*t*t)+.5*u*u*t*(v[k]-q[k])-.5*u*t*t*(z[k]-r[k])))}}return pts}
+return ps}
+function bounds(pts,shapes){
+let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity
+function add([x,y]){l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y)}
+pts.forEach(p=>add(plane(p)));shapes.forEach(s=>outline(s).forEach(add))
+if(!isFinite(l))return null
+let m=Math.max(r-l,t-b,1)*.045;return [l-m,b-m,r+m,t+m]}
+function openPdf(){scene=exportSet();whole=bounds(...scene);if(!whole)return alert('Немає видимих даних')
+drag=null;pdfNote.replaceChildren();crop=null;printLabels.checked=cur.labels;paper.showModal();preview()}
+function preview(){
+let g=mini.getContext('2d'),[l,b,r,t]=whole,k=Math.min(602/(r-l),682/(t-b)),x=320-k*(r-l)/2,y=360-k*(t-b)/2
+miniScale={x,y,k,l,t};let pp=([a,h])=>[x+(a-l)*k,y+(t-h)*k]
+g.clearRect(0,0,640,720);g.fillStyle='#fff';g.fillRect(x,y,(r-l)*k,(t-b)*k)
+for(let s of scene[1]){g.strokeStyle=s.ink;g.lineWidth=2;g.beginPath();outline(s).forEach((p,i)=>g[i?'lineTo':'moveTo'](...pp(p)));g.stroke()}
+g.fillStyle='#171717';for(let p of scene[0]){let [a,h]=pp(plane(p));g.beginPath();g.arc(a,h,2.4,0,7);g.fill()}
+if(crop)drawBox(g);pdfNote.replaceChildren()
+let box=crop||whole;sheetScale.textContent=(crop?'Рамка':'Увесь набір')+' · '+fmt(box[2]-box[0])+' × '+fmt(box[3]-box[1])}
+function miniPixel(e){let box=mini.getBoundingClientRect()
+return [(e.clientX-box.left)*640/box.width,(e.clientY-box.top)*720/box.height]}
+function pixelBox(box){let {x,y,k,l,t}=miniScale;return [x+(box[0]-l)*k,y+(t-box[3])*k,x+(box[2]-l)*k,y+(t-box[1])*k]}
+function frameHome(){let [l,b,r,t]=whole;crop=[l+(r-l)*.15,b+(t-b)*.15,r-(r-l)*.15,t-(t-b)*.15];preview()}
+function clamp(v,l,h){return Math.min(h,Math.max(l,v))}
+function drawBox(g){
+let [l,b,r,t]=pixelBox(crop)
+g.fillStyle='#10161c44';g.fillRect(0,0,640,b);g.fillRect(0,t,640,720-t);g.fillRect(0,b,l,t-b);g.fillRect(r,b,640-r,t-b)
+g.strokeStyle='#0064ba';g.lineWidth=4;g.strokeRect(l,b,r-l,t-b)
+for(let [x,y] of [[l,b],[r,b],[r,t],[l,t],[(l+r)/2,b],[(l+r)/2,t],[l,(b+t)/2],[r,(b+t)/2]]){
+g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fillStyle='white';g.fill();g.stroke()}}
+mini.onpointerdown=e=>{
+if(drag)return
+let [x,y]=miniPixel(e),mode='new'
+if(crop){
+let [l,b,r,t]=pixelBox(crop),mx=Math.min(32,(r-l)*.26),my=Math.min(32,(t-b)*.26)
+if(x>=l-32&&x<=r+32&&y>=b-32&&y<=t+32){
+mode=(x<=l+mx?'l':x>=r-mx?'r':'')+(y<=b+my?'t':y>=t-my?'b':'')||'move'
+}else return}
+mini.setPointerCapture(e.pointerId);drag={id:e.pointerId,mode,x,y,box:crop&&pixelBox(crop)}}
+mini.onpointermove=e=>{
+if(!drag||drag.id!==e.pointerId)return
+let [x,y]=miniPixel(e),[L,T,R,B]=pixelBox(whole),{k,l:left,t:top,x:ox,y:oy}=miniScale
+let dx=x-drag.x,dy=y-drag.y,m=drag.mode,[l,t,r,b]=drag.box||[0,0,0,0]
+if(m==='new'){
+l=clamp(Math.min(x,drag.x),L,R);r=clamp(Math.max(x,drag.x),L,R);t=clamp(Math.min(y,drag.y),T,B);b=clamp(Math.max(y,drag.y),T,B)
+if(r-l<24||b-t<24)return
+}else if(m==='move'){
+dx=clamp(dx,L-l,R-r);dy=clamp(dy,T-t,B-b);l+=dx;r+=dx;t+=dy;b+=dy
+}else{
+if(m.includes('l'))l=clamp(l+dx,L,r-24)
+if(m.includes('r'))r=clamp(r+dx,l+24,R)
+if(m.includes('t'))t=clamp(t+dy,T,b-24)
+if(m.includes('b'))b=clamp(b+dy,t+24,B)}
+crop=[left+(l-ox)/k,top-(b-oy)/k,left+(r-ox)/k,top-(t-oy)/k];preview()}
+mini.onpointerup=e=>{if(drag?.id===e.pointerId){mini.onpointermove(e);drag=null}}
+mini.onpointercancel=mini.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+pdfSave.addEventListener("touchend",e=>{let t=e.changedTouches[0];if(t&&document.elementFromPoint(t.clientX,t.clientY)===pdfSave){e.preventDefault();sendPdf()}},{passive:false})
+function sendPdf(){try{writePdf()}catch(err){pdfNote.textContent='PDF не створено. '+err.message}}
+function writePdf(){
+let [l,b,r,t]=crop||whole,W=r-l>t-b?842:595,H=1437-W,S=Math.min((W-54)/(r-l),(H-68)/(t-b)),L=(W-S*(r-l))/2,B=(H-S*(t-b))/2+5
+let pp=([x,y])=>[L+(x-l)*S,B+(y-b)*S],fmtN=v=>v.toFixed(4),xy=p=>p.map(fmtN).join(' '),cmd='',add=v=>cmd+=v+'\n'
+function label(x,y,str,size,center=false){
+let c=document.createElement('canvas'),g=c.getContext('2d');g.font='64px Arial';let w=Math.ceil(g.measureText(str).width+6);c.width=8*Math.ceil(w/8);c.height=80;g.font='64px Arial';g.fillText(str,2,63)
+let data=g.getImageData(0,0,c.width,80).data,hex=''
+for(let i=3;i<data.length;i+=32){let byte=0;for(let j=0;j<8;j++)if(data[i+j*4]>100)byte|=128>>j;hex+=byte.toString(16).padStart(2,'0')}
+let width=c.width*size/64,h=80*size/64;if(center)x-=width/2
+add('q 0 g '+xy([width,0,0,h,x,y])+' cm BI /W '+c.width+' /H 80 /IM true /BPC 1 /D [1 0] /F /AHx ID\n'+hex+'>\nEI Q')}
+add('q '+xy([L,B,S*(r-l),S*(t-b)])+' re W n 1 J 1 j')
+let pen=document.createElement('canvas').getContext('2d'),notes=[],segments=[]
+for(let s of scene[1]){
+let line=outline(s).map(pp),path=line.map((p,i)=>xy(p)+(i?' l':' m')).join('\n')
+for(let i=1;i<line.length;i++)segments.push([line[i-1],line[i],(s.mm||.25)*72/50.8])
+pen.strokeStyle=s.ink;let rgb=pen.strokeStyle.match(/[0-9a-f]{2}/gi).map(v=>parseInt(v,16)/255)
+add('q '+xy(rgb)+' RG '+fmtN((s.mm||.25)*72/25.4)+' w '+(s.style==='dot'?'[0.4 3]':s.style==='dash'?'[7 4]':s.style==='center'?'[10 3 2 3]':'[]')+' 0 d\n'+path+' S Q')
+if(s.t==='area'){
+add('q '+path+' W n 0.28 w '+xy(rgb.map(v=>.6+.4*v))+' RG')
+for(let i=-H;i<W;i+=10)add(i+' 0 m '+(i+H)+' '+H+' l S')
+add('Q');notes.push([pp(centerOf(s.refs.map(i=>plane(pointOf(i))))),areaText(surface(s))])}
+if(s.t==='distance')notes.push([interpolate(line[0],line[1],.5),fmt(len(...s.refs.map(pointOf)))])
+if(s.t==='grade')notes.push([interpolate(line[0],line[1],.5),gradeLabel(s)])}
+let labels=[],dots=scene[0].map(p=>[...pp(plane(p)),p[2]]).filter(([x,y])=>x>=L&&y>=B&&x<=W-L&&y<=H-B+10)
+add('Q 0.6 G 0.4 w '+xy([L,B,S*(r-l),S*(t-b)])+' re S')
+function reserve(x,y,w,h){labels.push([x,y,x+w,y+h])}
+function intercept([a,c,pad],x,y,w,h){
+let lo=0,hi=1
+for(let axis=0;axis<2;axis++){
+let left=(axis?y:x)-pad-1,right=(axis?y+h:x+w)+pad+1,s=a[axis],d=c[axis]-s
+if(!d){if(s<left||s>right)return false;continue}
+let u=(left-s)/d,v=(right-s)/d;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))
+if(lo>hi)return false}
+return true}
+function place(str,size,locations,check=true){
+pen.font='64px Arial'
+let w=Math.ceil((pen.measureText(str).width+6)/8)*8*size/64,h=1.25*size
+for(let [u,v] of locations(w,h)){
+if(u<L+1||v<B+1||u+w>W-L-1||v+h>H-B+9||labels.some(([i,j,k,m])=>u<k&&u+w>i&&v<m&&v+h>j)||dots.some(([i,j])=>i>u-1.7&&i<u+w+1.7&&j>v-1.7&&j<v+h+1.7)||check&&segments.some(seg=>intercept(seg,u,v,w,h)))continue
+label(u,v,str,size);reserve(u-.4,v-.4,w+.8,h+.8);return true}}
+for(let [[x,y],v] of notes){
+if(x<L||x>W-L||y<B||y>H-B+10)continue
+let sites=(w,h)=>[[x-w/2,y-h/2],[x-w/2,y+2],[x-w/2,y-h-2],[x+3,y+2],[x-w-3,y-h-2]]
+if(!place(v,8,sites))place(v,7,sites,false)}
+if(printLabels.checked)for(let [x,y,name] of dots){
+let sites=(w,h)=>[[x+2,y+1],[x-w-2,y+1],[x+2,y-h-1],[x-w-2,y-h-1],[x-w/2,y+2],[x-w/2,y-h-2],[x+2,y-h/2],[x-w-2,y-h/2]]
+if(!place(name,6,sites))place(name,5,sites)}
+add('0 G 1 J 2.1 w')
+for(let [x,y] of dots)add(xy([x,y])+' m '+xy([x+.001,y])+' l S')
+label(25,10,cur.name.slice(0,32)+'   ·   '+(cur.grid?'Пн сітки':'Вгору +X')+'   ·   '+dots.length+' пік.',8)
+let step=10**Math.floor(Math.log10(100/S)),m=[5,2,1].map(v=>v*step).find(v=>v*S<=101)||step
+add('0 G 1 w '+xy([W-30-m*S,16])+' m '+xy([W-30-m*S,11])+' l '+xy([W-30,11])+' l '+xy([W-30,16])+' l S');label(W-30-m*S/2,15,m.toLocaleString('uk-UA',{maximumSignificantDigits:4})+' м',7,true)
+let pdf='%PDF-1.4\n',ofs=[]
+for(let o of ['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << >> /Contents 4 0 R >>','<< /Length '+cmd.length+' >>\nstream\n'+cmd+'endstream']){
+ofs.push(pdf.length);pdf+=ofs.length+' 0 obj\n'+o+'\nendobj\n'}
+let off=pdf.length;pdf+='xref\n0 5\n0000000000 65535 f \n'+ofs.map(i=>String(i).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Root 1 0 R /Size 5 >>\nstartxref\n'+off+'\n%%EOF'
+pdfNote.replaceChildren()
+let link=downloadFile('pdf',pdf,'application/pdf');link.textContent='PDF готовий · Завантажити ще раз';link.className='row';pdfNote.append(link)}
+async function restoreLab(f){
+if(!f)return
+try{let p=JSON.parse(await f.text());if(!Array.isArray(p.points)||(!p.points.length&&!p.shapes?.length)||!p.points.every(a=>typeof a[2]==='string'&&a.slice(0,2).every(Number.isFinite))||!p.shapes.every(s=>s.refs.every(i=>Array.isArray(i)||p.points[i])))throw Error()
+p.name+=' (копія)';db.unshift(p);save();openP(p)}catch{alert('Не вдалося відкрити резервну копію')}}
+let terrainActive=false
+;(()=>{
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-mode]')]
+let source,chosen3,buffer3,boundary=null,maxEdge=0,mode,cam,model=null,projected=[],focus=null,queue=0,visible3,pts3,busy=false,checked,drawn,clickSet=[],clickIndex=0
+const canvas=$('land3'),g=canvas.getContext('2d'),gestures=new Map()
+const num=v=>v.toFixed(3).replace('.',','),clamp3=(a,l,h)=>Math.min(h,Math.max(l,a))
+const ramp=[[30,74,181],[24,168,217],[51,174,109],[235,219,79],[239,136,44],[190,39,42]]
+const lut=Array.from({length:256},(_,i)=>{let t=i/255*5,j=Math.min(4,Math.floor(t));return ramp[j].map((c,d)=>c+(ramp[j+1][d]-c)*(t-j))})
+const xy3=p=>[east(p),north(p)]
+function cross3(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+function inside(p,poly){
+if(!poly)return true
+let hit=false
+for(let j=1;j<poly.length;j++){let a=poly[j-1],b=poly[j],v=cross3(a,b,p)
+if(Math.abs(v)<1e-7&&p[0]>=Math.min(a[0],b[0])-1e-8&&p[0]<=Math.max(a[0],b[0])+1e-8&&p[1]>=Math.min(a[1],b[1])-1e-8&&p[1]<=Math.max(a[1],b[1])+1e-8)return true
+if((a[1]>p[1])!==(b[1]>p[1])&&v*(b[1]-a[1])>0)hit=!hit}
+return hit}
+function check(set,poly){
+let buckets=new Map(),missing=[],outside=0,same=0,conflict=[],valid=[]
+for(let i of set){let p=source[i]
+if(!inside(p,poly)){outside++;continue}
+if(!Number.isFinite(p[2])){missing.push(i);continue}
+let key=p[0]+'|'+p[1];if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(i)}
+for(let ids of buckets.values()){
+if(ids.some(i=>source[i][2]!==source[ids[0]][2]))conflict.push(...ids)
+else{valid.push(ids[0]);same+=ids.length-1}}
+return {valid,missing,outside,same,conflict,summary:'Обрано '+set.size+' · Придатні XY: '+valid.length+'\nБез Z: '+missing.length+' · Дублікати: '+same+'\nКонфлікти Z: '+conflict.length+' · Поза межею: '+outside}}
+function triangulate(ids){
+let a=ids.map(i=>source[i]),n=a.length,origin=a[0]
+let p=a.map(v=>[v[0]-origin[0],v[1]-origin[1]])
+let size=1;for(let q of p)size=Math.max(size,Math.abs(q[0]),Math.abs(q[1]))
+for(let q of p){q[0]/=size;q[1]/=size}
+p.push([-4096,-4096],[4096,-4096],[0,4096])
+function triangle(i,j,k){
+let [x,y]=p[i],u=p[j][0]-x,v=p[j][1]-y,r=p[k][0]-x,s=p[k][1]-y
+let d=2*(u*s-v*r);if(Math.abs(d)<1e-17)return null
+let m=u*u+v*v,t=r*r+s*s,ox=(m*s-t*v)/d,oy=(u*t-r*m)/d
+return {i,j,k,x:x+ox,y:y+oy,r:ox*ox+oy*oy}}
+let live=[triangle(n,n+1,n+2)],done=[]
+let sorted=Array.from({length:n},(_,i)=>i).sort((i,j)=>p[i][0]-p[j][0]||p[i][1]-p[j][1])
+for(let k of sorted){
+let [x,y]=p[k],edges=new Map(),keep=[]
+function edge(i,j){let key=Math.min(i,j)*(n+3)+Math.max(i,j);if(edges.has(key))edges.delete(key);else edges.set(key,[i,j])}
+for(let f of live){
+let u=x-f.x,v=y-f.y,eps=1e-14*(1+f.r)
+if(u>0&&u*u>f.r+eps){done.push(f);continue}
+if(u*u+v*v>f.r+eps){keep.push(f);continue}
+edge(f.i,f.j);edge(f.j,f.k);edge(f.k,f.i)}
+for(let [i,j] of edges.values()){let f=triangle(i,j,k);if(f)keep.push(f)}
+live=keep}
+let tris=[],used=new Set(),dropped=0
+function edgeOK(a,b){
+if(maxEdge&&Math.hypot(a[0]-b[0],a[1]-b[1])>maxEdge)return false
+if(!boundary)return true
+if(!inside([(a[0]+b[0])/2,(a[1]+b[1])/2],boundary))return false
+for(let j=1;j<boundary.length;j++){let c=boundary[j-1],d=boundary[j];if(cross3(a,b,c)*cross3(a,b,d)<0&&cross3(c,d,a)*cross3(c,d,b)<0)return false}
+return true}
+for(let f of done.concat(live)){
+if(Math.max(f.i,f.j,f.k)>=n)continue
+let q=[ids[f.i],ids[f.j],ids[f.k]], [a,b,c]=q.map(i=>source[i])
+if(!edgeOK(a,b)||!edgeOK(b,c)||!edgeOK(c,a)||boundary&&!inside([(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3],boundary)){dropped++;continue}
+if(cross3(a,b,c)<0)q.reverse()
+tris.push(q);q.forEach(i=>used.add(i))}
+let lo=Infinity,hi=-Infinity
+for(let i of used){lo=Math.min(lo,source[i][2]);hi=Math.max(hi,source[i][2])}
+return {tris,used:[...used],lo,hi,dropped}}
+function setMode(m){mode=m;buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));update()}
+function update(msg){
+let built=!!model;$('measure14').hidden=!built
+$('pickTools').hidden=built;$('camera3').hidden=$('layers3').hidden=!built
+$('build3').textContent=built?'До точок':'Побудувати'
+$('source3').textContent=built?'Набір':'Пікети'
+$('key3').hidden=!(built&&visible3.color&&visible3.solid)
+for(let option of ['dots','edges','solid','color'])$(option+'3').setAttribute('aria-pressed',visible3[option])
+if(built){
+$('min3').textContent=num(model.lo);$('max3').textContent=num(model.hi)+' м'
+$('key3').querySelector('i').style.background=model.lo===model.hi?'rgb('+lut[128].join(',')+')':'linear-gradient(90deg,'+ramp.map(c=>'rgb('+c.join(',')+')').join(',')+')'
+$('stat3').textContent=model.used.length+' пік. · '+model.tris.length+' трик. · ΔZ '+num(model.hi-model.lo)+' м'
+}else{
+checked=check(chosen3,boundary)
+$('stat3').textContent='Обрано '+chosen3.size+' / '+source.length+' · Для TIN: '+checked.valid.length+(boundary?' · у межах':'')}
+$('hint3').textContent=msg||(built?(mode==='spin'?'Один палець — обертання. Два — рух і масштаб.':'Тягни план або торкнися пікета для перегляду XYZ.'):(mode==='move'?(cur.terrain13?.stamp===stamp3?'Попередня модель збережена до нової побудови.':'План без поверхні. Вибери пікети для рельєфу.'):mode==='pick'?'Торкнися пікета, щоб додати або виключити його.':'Проведи рамку одним пальцем. Два пальці — рух і масштаб.'))
+if(model&&tool14&&!drafting16())measure14();sync16();schedule()}
+buttons.forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
+let stamp3='',timer3,last3=''
+function keep3(){
+clearTimeout(timer3)
+if(!terrainActive||!model||model.cloud)return
+cur.terrain13={stamp:stamp3,chosen:[...chosen3],boundary,maxEdge,model,cam:{...cam},visible:{...visible3},mode,w:canvas.clientWidth,h:canvas.clientHeight}
+try{localStorage.geocatLab1=JSON.stringify(db)}catch{warn();$('hint3').textContent='Не вдалося записати модель. Збережи копію проєкту в JSON.'}
+}
+function later3(){clearTimeout(timer3);if(terrainActive&&model)timer3=setTimeout(keep3,280)}
+window.addEventListener('pagehide',keep3)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keep3()})
+function recall3(){
+let s=cur.terrain13
+if(!s)return false
+try{
+let idx=i=>Number.isInteger(i)&&i>=0&&i<source.length
+if(s.stamp!==stamp3||!s.chosen.every(idx)||!s.model.used.every(idx)||!s.model.tris.length||!s.model.tris.every(t=>t.length===3&&t.every(idx))||!s.visible||!['spin','move'].includes(s.mode)||!['az','tilt','factor','dx','dy','cx','cy','cz','k'].every(k=>Number.isFinite(s.cam[k]))||s.cam.k<=0||s.boundary&&!cur.shapes.some(a=>['area','rect','poly'].includes(a.t)&&JSON.stringify(outline(a))===JSON.stringify(s.boundary)))return false
+model=s.model;chosen3=new Set(s.chosen);boundary=s.boundary;maxEdge=s.maxEdge;cam={...s.cam};visible3={...s.visible};$('ex3').value=cam.factor;setMode(s.mode)
+if(canvas.clientWidth!==s.w||canvas.clientHeight!==s.h)fit()
+last3=canvas.clientWidth+'x'+canvas.clientHeight
+return true
+}catch{return false}
+}
+let tool14='',marks=[],paths=[],cadList=[]
+function mix14(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
+function lift14(t,p){
+let [a,b,c]=t,d=cross3(a,b,c),v=cross3(a,p,c)/d,w=cross3(a,b,p)/d
+return [p[0],p[1],a[2]+v*(b[2]-a[2])+w*(c[2]-a[2])]}
+function drape(ps){
+let lines=[]
+for(let j=1;j<ps.length;j++){
+let a=ps[j-1],b=ps[j],pieces=[]
+for(let ids of model.tris){
+let t=ids.map(i=>source[i]),lo=0,hi=1
+for(let i=0;i<3;i++){
+let u=t[i],v=t[(i+1)%3],x=cross3(u,v,a),y=cross3(u,v,b)
+if(x<0&&y<0){hi=-1;break}
+if(x<0)lo=Math.max(lo,x/(x-y))
+if(y<0)hi=Math.min(hi,x/(x-y))}
+if(hi-lo>1e-9)pieces.push([lo,hi,t])}
+let end=0
+for(let [l,r,t] of pieces.sort((a,b)=>a[0]-b[0])){
+if(r<=end+1e-9)continue
+lines.push([lift14(t,mix14(a,b,Math.max(l,end))),lift14(t,mix14(a,b,r))]);end=r}}
+return lines}
+function area14(){
+let n=marks.length
+for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){
+if(!i&&j===n-1)continue
+let a=marks[i],b=marks[i+1],c=marks[j],d=marks[(j+1)%n]
+if(cross3(a,b,c)*cross3(a,b,d)<=0&&cross3(c,d,a)*cross3(c,d,b)<=0&&[0,1].every(k=>Math.max(Math.min(a[k],b[k]),Math.min(c[k],d[k]))<=Math.min(Math.max(a[k],b[k]),Math.max(c[k],d[k]))))return 'Контур перетинає себе. Скасуй останню вершину.'}
+let sum=0,flat=0,plan=0
+for(let i=1;i<marks.length-1;i++){
+let tri=[marks[0],marks[i],marks[i+1]],sign=Math.sign(cross3(...tri));plan+=cross3(...tri)/2
+for(let ids of model.tris){
+let t=ids.map(i=>source[i]),p=tri
+for(let k=0;k<3&&p.length;k++){
+let a=t[k],b=t[(k+1)%3],out=[]
+p.forEach((u,j)=>{let v=p[(j+1)%p.length],x=cross3(a,b,u),y=cross3(a,b,v)
+if(x>=0)out.push(u)
+if((x>=0)!=(y>=0))out.push(mix14(u,v,x/(x-y)))})
+p=out}
+if(p.length<3)continue
+let q=p.map(x=>lift14(t,x))
+for(let j=1;j<q.length-1;j++){
+let [[x,y,z],[u,v,w]]=[q[j],q[j+1]].map(a=>a.map((n,i)=>n-q[0][i]))
+flat+=sign*Math.abs(x*v-y*u)/2;sum+=sign*Math.hypot(y*w-z*v,z*u-x*w,x*v-y*u)/2}}}
+if(Math.abs(plan)<1e-7)return 'Вироджений контур'
+if(Math.abs(plan-flat)>Math.max(1e-6,Math.abs(plan)*1e-8))return 'У контурі є прогалини TIN. Уточни межу.'
+return 'На плані '+Math.abs(plan).toFixed(2)+' м² · По рельєфу '+Math.abs(sum).toFixed(2)+' м²'}
+function draw14(){
+let f=projection(),pt=p=>screen(f(p))
+function line(parts,s){
+g.save();g.beginPath();let prev
+for(let [a,b] of parts){let u=pt(a),v=pt(b)
+if(!prev||Math.hypot(u[0]-prev[0],u[1]-prev[1])>.01)g.moveTo(u[0],u[1])
+g.lineTo(v[0],v[1]);prev=v}
+g.setLineDash(({dash:[8,4],dot:[2,4],center:[10,3,2,3]})[s.style]||[])
+g.strokeStyle='#ffffffbb';g.lineWidth=3+4*(s.mm||.25);g.stroke();g.lineWidth-=2;g.strokeStyle=s.ink||'#151515';g.stroke();g.restore()}
+if(!paths.length)for(let s of cur.shapes)if(enabled14(s))paths.push([spatial16(s)?parts16(coords16(s)):drape(outline(s)),s])
+for(let [parts,s] of paths)line(parts,s)
+if(chain16.length){line(parts16(chain16.map(i=>source[i])),{ink,...penProps()});for(let i of chain16){let [x,y]=pt(source[i]);g.beginPath();g.arc(x,y,7,0,7);g.strokeStyle=nightMode?'white':'black';g.lineWidth=2;g.stroke()}}
+if(!marks.length)return
+line(drape(tool14==='area'&&marks.length>2?[...marks,marks[0]]:marks),{ink:'#151515'})
+marks.forEach((p,i)=>{let [x,y]=pt(p);g.beginPath();g.arc(x,y,5,0,7);g.fillStyle='#111';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke();g.font='bold 13px Arial';let n=(tool14==='area'?i+1:'АБ'[i])+(p.pid15?' · '+p.pid15:'');if(x+g.measureText(n).width+10>canvas.clientWidth)x-=g.measureText(n).width+16;if(y<21)y+=23;g.strokeText(n,x+7,y-6);g.fillText(n,x+7,y-6)})}
+function measure14(){
+let a=marks[0],b=marks[1],msg=''
+if(tool14==='area'){
+msg=marks.length<3?'Вкажи щонайменше три вершини на поверхні.':area14()
+}else if(!b)msg=a?'Вкажи точку Б на поверхні.':'Торкнися поверхні в точці А.'
+else{let d=Math.hypot(a[0]-b[0],a[1]-b[1]),z=b[2]-a[2]
+msg='ΔZ '+num(z)+' м · '+(100*z/d).toFixed(2)+' % · '+(Math.atan2(z,d)*180/Math.PI).toFixed(2)+'° · Похила '+num(Math.hypot(d,z))+' м'}
+$('hint3').textContent=msg;let last=marks.at(-1);if(last)$('stat3').textContent=(last.pid15?'Пікет '+last.pid15:'Поверхня')+' · Z '+num(last[2])+' м';else $('stat3').textContent='Поряд із пікетом — прив’язка, далі — поверхня';schedule()}
+function pick14(x,y){
+let best=-Infinity,p,near15=10*10
+if(visible3.dots)for(let i of drawn){
+let q=projected[i],d=(q[0]-x)**2+(q[1]-y)**2
+if(d<=near15){near15=d;p=source[i].slice(0,3);p.pid15=source[i][3]}}
+if(!p)for(let ids of model.tris){
+let [a,b,c]=ids.map(i=>projected[i]),d=cross3(a,b,c)
+if(Math.abs(d)<1e-9)continue
+let v=cross3(a,[x,y],c)/d,w=cross3(a,b,[x,y])/d,u=1-v-w
+if(Math.min(u,v,w)<-1e-7)continue
+let z=a[2]*u+b[2]*v+c[2]*w
+if(z>best){best=z;p=[0,1,2].map(k=>ids.reduce((s,i,j)=>s+source[i][k]*[u,v,w][j],0))}}
+if(!p)return $('hint3').textContent='Поза поверхнею. Торкнися трикутника.'
+if(tool14==='grade'&&marks.length===2)marks=[]
+if(marks.some(a=>Math.hypot(a[0]-p[0],a[1]-p[1])<1e-5))return
+marks.push(p);measure14()}
+let chain16=[],previous16=null
+function coords16(s){return s.refs.map(i=>Number.isInteger(i)?source[i]:null)}
+function spatial16(s){return ['line','poly','grade','distance','area'].includes(s.t)&&coords16(s).every(p=>p&&Number.isFinite(p[2]))}
+function parts16(ps){return ps.slice(1).map((p,i)=>[ps[i],p])}
+function length16(ps){return parts16(ps).reduce((n,[a,b])=>n+Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),0)}
+function drafting16(){return ['line','poly'].includes(tool14)}
+function status16(){
+let ps=chain16.map(i=>source[i])
+$('save16').disabled=ps.length<2
+$('stat3').textContent=ps.length?ps.at(-1)[3]+' · Z '+num(ps.at(-1)[2])+' м · 3D '+num(length16(ps))+' м':'Креслення за координатами XYZ'
+$('hint3').textContent=ps.length>1?'ΔZ '+num(ps.at(-1)[2]-ps[0][2])+' м · '+ps.length+' пік.':ps.length?'Виберіть наступний пікет.':'Торкніться початкового пікета.'
+schedule()}
+function pick16(set){
+if(!set.length)return $('hint3').textContent='Виберіть пікет із висотою Z.'
+function add(i){
+if(chain16.at(-1)===i)return
+if(tool14==='line'&&chain16.length===2)chain16.pop()
+chain16.push(i);focus=null;status16()}
+if(set.length===1)return add(set[0])
+choices.replaceChildren()
+for(let i of set){let b=document.createElement('button');b.textContent=source[i][3]+' · Z '+num(source[i][2])+' м';b.onclick=()=>{near.close();add(i)};choices.append(b)}
+near.showModal()}
+$('save16').onclick=()=>{
+if(!drafting16()||chain16.length<2)return
+let s={t:tool14,refs:chain16.slice(),ink,...penProps(),showTerrain:true,xyz16:true}
+record(cur.shapes.length,0,[s]);paths=[];chain16=[];status16()
+$('hint3').textContent='Збережено в CAD · '+num(length16(coords16(s)))+' м у 3D'}
+$('xyz16').onclick=()=>{if(chain16.length&&!confirm('Скасувати незбережене креслення?'))return;
+if(model?.cloud){reset14();model=previous16;previous16=null;focus=null
+if(model){visible3=model.oldView;delete model.oldView;cam=model.oldCam;delete model.oldCam;$('ex3').value=cam.factor;setMode('spin');fit()}
+else toPlan();return}
+let used=(model?shown.map(p=>ids.get(p)):[...chosen3]).filter(i=>Number.isFinite(source[i]?.[2]))
+if(!used.length)return update('Виберіть пікети з висотою Z.')
+if(model){keep3();previous16=model;model.oldView=visible3;model.oldCam=cam}
+reset14();focus=null;let lo=Infinity,hi=-Infinity
+for(let i of used){lo=Math.min(lo,source[i][2]);hi=Math.max(hi,source[i][2])}
+model={cloud:true,used,tris:[],lo,hi};visible3={dots:true,edges:false,solid:false,color:false};$('ex3').value='1';homeCamera();setMode('spin')}
+function sync16(){
+let cloud=!!model?.cloud
+$('xyz16').textContent=cloud?(previous16?'Рельєф':'До плану'):'Пікети XYZ'
+$('build3').hidden=cloud
+$('layers3').hidden=!model||cloud||!$('show16').matches('[aria-pressed=true]')
+$('show16').hidden=!model||cloud
+$('save16').hidden=!drafting16()
+$('clear14').hidden=!tool14||drafting16()
+for(let o of $('met14').options)o.hidden=cloud&&['grade','area'].includes(o.value)
+if(cloud)$('stat3').textContent=model.used.length+' пік. XYZ · ΔZ '+num(model.hi-model.lo)+' м'
+if(cloud&&!drafting16())$('hint3').textContent='Без тріангуляції · виберіть інструмент для креслення.';if(drafting16())status16()}
+$('show16').onclick=()=>{let b=$('show16');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');sync16()}
+function set14(v){if(chain16.length&&!confirm('Скасувати незбережене креслення?')){$('met14').value=tool14;return}chain16=[];tool14=v;marks=[];focus=null;$('met14').value=v;$('undo14').hidden=$('clear14').hidden=!v
+if(v){if(drafting16())visible3.dots=true;setMode('move');if(!drafting16())measure14()}else update()}
+$('met14').onchange=e=>set14(e.target.value)
+$('undo14').onclick=()=>{if(drafting16()){chain16.pop();status16();return}marks.pop();measure14()}
+$('clear14').onclick=()=>{marks=[];measure14()}
+function enabled14(s){return s.showTerrain!==false}
+function panel14(){
+let list=$('cad14');list.replaceChildren();cadList=[]
+cur.shapes.forEach((s,i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!enabled14(s);cadList.push(c);l.append(c,kinds[s.t]+' №'+(i+1)+' · '+layerOf(s)+(s.t==='grade'?' · '+gradeLabel(s):''));list.append(l)})
+$('all14').onclick=()=>cadList.forEach(c=>c.checked=true)
+$('none14').onclick=()=>cadList.forEach(c=>c.checked=false)
+$('opts14').hidden=!cadList.length}
+
+function reset14(){chain16=[];marks=[];paths=[];tool14='';$('met14').value='';$('undo14').hidden=$('clear14').hidden=true}
+function enter(){
+previous16=null;reset14()
+if(cad){switchCad();if(cad)return}
+dismiss();selected=null;card.hidden=true;pickingMap=null;pickMsg.hidden=true
+source=cur.points.map(p=>[east(p),north(p),p[3],p[2],group(p)])
+pts3=source.map((_,i)=>i);chosen3=new Set(shown.map(p=>ids.get(p)))
+boundary=null;maxEdge=0;model=null;focus=null;clickSet=[]
+visible3={dots:true,edges:true,solid:true,color:false}
+terrainActive=true;$('terrain').hidden=false;view.hidden=true;$('name3').textContent=cur.name
+$('terrainBtn').setAttribute('aria-pressed','true');$('terrainBtn').textContent='2D'
+stamp3=JSON.stringify(source.map(p=>p.slice(0,3)))
+last3=''
+if(recall3())return
+homeCamera();setMode('move')
+if(cur.terrain13)update('Змінилися пікети, осі або межа. Перевір набір і побудуй поверхню знову.')}
+function leave(){
+if(chain16.length&&!confirm('Вийти без збереження креслення?'))return
+keep3();$('box3').hidden=true
+terrainActive=false;gestures.clear();$('terrain').hidden=true;view.hidden=false
+$('terrainBtn').setAttribute('aria-pressed','false');$('terrainBtn').textContent='3D'
+model=null;source=null;projected=[];draw()}
+$('terrainBtn').onclick=()=>terrainActive?leave():enter()
+$('leave3').onclick=leave
+$('cadBtn').onclick=()=>{if(terrainActive)leave();if(!terrainActive)switchCad()}
+function choiceBoundary(){return $('bound3').value===''?null:outline(cur.shapes[+$('bound3').value])}
+function refreshSettings(){
+for(let b of $('groups3').querySelectorAll('input')){
+let count=b.listIds.filter(i=>buffer3.has(i)).length;b.checked=count===b.listIds.length;b.indeterminate=count>0&&!b.checked;b.parentNode.lastChild.textContent=count+' / '+b.listIds.length}
+$('checks3').textContent=check(buffer3,choiceBoundary()).summary}
+$('source3').onclick=()=>{
+panel14();$('apply3').textContent=model?'Застосувати':'Показати на плані';buffer3=new Set(chosen3);let list=$('groups3');list.replaceChildren()
+let groups=new Map()
+source.forEach((p,i)=>{if(!groups.has(p[4]))groups.set(p[4],[]);groups.get(p[4]).push(i)})
+for(let [name,indices] of [...groups].sort((a,b)=>b[1].length-a[1].length)){
+let l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.listIds=indices;box.onchange=()=>{indices.forEach(i=>box.checked?buffer3.add(i):buffer3.delete(i));refreshSettings()}
+l.append(box,name,document.createElement('small'));list.append(l)}
+let sel=$('bound3');sel.replaceChildren(new Option('Без межі',''))
+cur.shapes.forEach((s,i)=>{if(['area','rect','poly'].includes(s.t)){
+let ps=outline(s);if(ps.length<4||len(ps[0],ps.at(-1))||!polygonArea(ps))return
+sel.add(new Option(kinds[s.t]+' №'+(i+1),i));if(boundary&&JSON.stringify(boundary)===JSON.stringify(ps))sel.value=i}})
+sel.onchange=refreshSettings;$('limit3').value=maxEdge||'';refreshSettings();$('settings3').showModal()}
+$('every3').onclick=()=>{buffer3=new Set(pts3);refreshSettings()}
+$('vis3').onclick=()=>{buffer3=new Set(shown.map(p=>ids.get(p)));refreshSettings()}
+$('clear3').onclick=()=>{buffer3.clear();refreshSettings()}
+$('cancel3').onclick=()=>$('settings3').close()
+$('apply3').onclick=()=>{
+let val=$('limit3').value.trim(),m=Number(val.replace(',','.'))
+if(val&&(!Number.isFinite(m)||m<=0))return $('checks3').textContent='Введи додатну довжину або очисти поле.'
+cur.shapes.forEach((s,i)=>s.showTerrain=cadList[i].checked);paths=[];save()
+if(model&&m===maxEdge&&JSON.stringify(boundary)===JSON.stringify(choiceBoundary())&&chosen3.size===buffer3.size&&[...buffer3].every(i=>chosen3.has(i))){$('settings3').close();schedule();return}
+keep3();model=null;maxEdge=m;boundary=choiceBoundary();chosen3=buffer3;$('settings3').close();toPlan()}
+function toPlan(){previous16=null;reset14();keep3();model=null;focus=null;visible3.color=false;homeCamera();setMode('move')}
+$('build3').onclick=()=>{
+if(model){if(!chain16.length||confirm('Скасувати незбережене креслення?'))toPlan();return}
+let c=checked,shortName=i=>source[i][3]
+$('detail3').textContent=c.summary+'\n\n'+(c.valid.length<3?'Потрібні щонайменше три різні точки з висотами.':'Перевір, що вибрані точки належать поверхні землі. Між ними висоти інтерполюються.')+(c.missing.length?'\nБез висот: '+c.missing.slice(0,8).map(shortName).join(', '):'')+(c.conflict.length?'\nВиключені конфлікти: '+c.conflict.slice(0,8).map(shortName).join(', '):'')+(maxEdge?'\nЛіміт ребра '+maxEdge+' м.':'\nБез ліміту ребер. Сітка може перекрити прогалини зйомки.')
+$('go3').disabled=c.valid.length<3;$('report3').showModal()}
+$('fix3').onclick=()=>$('report3').close()
+$('go3').onclick=()=>{
+$('report3').close()
+let result=triangulate(checked.valid)
+if(!result.tris.length)return update('Сітку не створено. Перевір, чи точки не лежать на прямій, межу й ліміт ребра.')
+reset14();model=result;focus=null;visible3={dots:true,edges:true,solid:true,color:false};$('ex3').value='1'
+homeCamera();setMode('spin');keep3();update('Поза сіткою: '+(chosen3.size-model.used.length)+'. Кольори — «Вигляд → Палітра».')}
+for(let key of ['dots','edges','solid','color'])$(key+'3').onclick=()=>{
+visible3[key]=!visible3[key]
+if(key==='color'&&visible3.color)visible3.solid=true
+if(!visible3.solid)visible3.color=false
+if(!visible3.solid&&!visible3.edges&&!visible3.dots)visible3.dots=true
+update()}
+$('ex3').onchange=()=>{cam.factor=+$('ex3').value;fit();update('Масштаб Z змінює лише вигляд. Висоти в метрах залишаються вихідними.')}
+$('top3').onclick=()=>{cam.az=0;cam.tilt=0;fit();setMode('move')}
+$('fit3').onclick=()=>{focus=null;fit();schedule()}
+function homeCamera(){cam={az:0,tilt:model?.72:0,factor:1,k:1,dx:0,dy:0}
+let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity
+for(let i of model?model.used:pts3){let [x,y]=source[i];xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
+cam.cx=(xmin+xmax)/2;cam.cy=(ymin+ymax)/2;cam.cz=model?(model.lo+model.hi)/2:0;fit()}
+function projection(){
+let co=Math.cos(cam.az),si=Math.sin(cam.az),ct=Math.cos(cam.tilt),st=Math.sin(cam.tilt)
+return ([x,y,z])=>{x-=cam.cx;y-=cam.cy;let a=x*co-y*si,b=x*si+y*co,h=model?(z-cam.cz)*cam.factor:0
+return [a,-b*ct-h*st,h*ct-b*st]}}
+function fit(){
+let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity,f=projection()
+let fitIds=model?new Set(model.used):pts3
+if(model)for(let s of cur.shapes)if(enabled14(s)&&spatial16(s))s.refs.forEach(i=>fitIds.add(i))
+for(let i of fitIds){let [x,y]=f(source[i]);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+cam.k=Math.min(Math.max(1,canvas.clientWidth-48)/(r-l||1),Math.max(1,canvas.clientHeight-96)/(b-t||1))
+cam.dx=-(l+r)*cam.k/2;cam.dy=-(t+b)*cam.k/2-12}
+function screen(q){return [canvas.clientWidth/2+cam.dx+q[0]*cam.k,canvas.clientHeight/2+cam.dy+q[1]*cam.k,q[2]*cam.k]}
+function schedule(){later3();if(!queue)queue=requestAnimationFrame(()=>{queue=0;if(terrainActive)paint()})}
+function raster(d){
+let w=canvas.width,h=canvas.height,im=g.createImageData(w,h),v=im.data
+let depth=new Float32Array(w*h);depth.fill(-Infinity)
+let coords=projected.map(q=>q&&[q[0]*d,q[1]*d,q[2]])
+for(let [i,j,k] of model.tris){
+let a=coords[i],b=coords[j],c=coords[k],den=cross3(a,b,c)
+if(Math.abs(den)<1e-8)continue
+let x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+let [x,y,z]=source[i],u=source[j][0]-x,vv=source[j][1]-y,f=source[j][2]-z,q=source[k][0]-x,r=source[k][1]-y,s=source[k][2]-z
+let nx=vv*s-f*r,ny=f*q-u*s,nz=u*r-vv*q
+let light=.59+.4*Math.max(0,(-.45*nx+.46*ny+.76*nz)/Math.hypot(nx,ny,nz))
+for(let py=y0;py<=y1;py++)for(let px=x0;px<=x1;px++){
+let xx=px+.5-a[0],yy=py+.5-a[1],m=(xx*(c[1]-a[1])-yy*(c[0]-a[0]))/den,n=((b[0]-a[0])*yy-(b[1]-a[1])*xx)/den,o=1-m-n
+if(m< -1e-8||n< -1e-8||o< -1e-8)continue
+let id=py*w+px,zz=o*a[2]+m*b[2]+n*c[2];if(zz<depth[id])continue
+depth[id]=zz
+let rgb=visible3.color?lut[model.hi===model.lo?128:clamp3(Math.round(255*(z+f*m+s*n-model.lo)/(model.hi-model.lo)),0,255)]:[220,227,230]
+let gain=visible3.color?1:light
+for(let j=0;j<3;j++)v[id*4+j]=rgb[j]*gain
+v[id*4+3]=255}}
+if(visible3.edges){
+for(let tri of model.tris)for(let j=0;j<3;j++){
+let a=coords[tri[j]],b=coords[tri[(j+1)%3]],vx=b[0]-a[0],vy=b[1]-a[1],steps=Math.ceil(Math.max(Math.abs(vx),Math.abs(vy)))
+if(!steps)continue
+let start=0,end=1
+for(let axis=0;axis<2;axis++){
+let dv=b[axis]-a[axis];if(!dv)continue
+let l=-a[axis]/dv,r=((axis?h:w)-a[axis])/dv
+start=Math.max(start,Math.min(l,r));end=Math.min(end,Math.max(l,r))}
+for(let ii=Math.max(0,Math.floor(start*steps));ii<=Math.ceil(end*steps);ii++){
+let t=ii/steps,x=Math.floor(a[0]+t*vx),y=Math.floor(a[1]+t*vy)
+if(x<0||x>=w||y<0||y>=h)continue
+let id=y*w+x;if(depth[id]>a[2]+t*(b[2]-a[2])+1.5)continue
+v[id*4]=43;v[id*4+1]=53;v[id*4+2]=61;v[id*4+3]=170}}}
+g.putImageData(im,0,0);return depth}
+function paint(){
+let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return
+let d=Math.min(2,devicePixelRatio),project=projection()
+canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);g.scale(d,d)
+let indexes=model?model.used:pts3
+projected=[];for(let i of indexes)projected[i]=screen(project(source[i]))
+let depth=null
+if(model&&visible3.solid)depth=raster(d)
+else if(model&&visible3.edges){g.beginPath();for(let tri of model.tris){for(let j=0;j<3;j++){let [x,y]=projected[tri[j]];if(!j)g.moveTo(x,y);else g.lineTo(x,y)}g.closePath()}g.strokeStyle=nightMode?'#b7bec5':'#566168';g.lineWidth=.85;g.stroke()}
+if(!model&&boundary){
+g.beginPath();for(let [x,y] of boundary){let p=screen(project([x,y,0]));g.lineTo(p[0],p[1])}g.setLineDash([6,4]);g.strokeStyle='#333';g.stroke();g.setLineDash([])}
+if(model)draw14()
+else for(let s of cur.shapes)if(enabled14(s)){
+g.save();g.strokeStyle=nightMode&&s.ink==='#202124'?'white':s.ink;g.lineWidth=s.weight||1.5;g.setLineDash(dashOf(s.style));g.beginPath()
+for(let [x,y] of outline(s)){let [u,v]=screen(project([x,y,0]));g.lineTo(u,v)}g.stroke();g.restore()}
+drawn=[]
+if(!model||visible3.dots||drafting16())for(let i of indexes){
+let [x,y,z]=projected[i]
+if(x<0||x>w||y<0||y>h||depth&&depth[Math.floor(y*d)*canvas.width+Math.floor(x*d)]>z+1.8)continue
+drawn.push(i)
+let on=model||chosen3.has(i)&&inside(source[i],boundary)
+g.fillStyle=on?(Number.isFinite(source[i][2])?(nightMode?'#fff':'#15191b'):'#b45223'):'#bfc4c8'
+g.beginPath();g.arc(x,y,on?(model?2.3:2.8):1.8,0,7);g.fill()
+if(on&&model){g.strokeStyle=nightMode?'#111':'#ffffffc0';g.lineWidth=.7;g.stroke()}}
+if(!model&&cur.labels){let used=new Set();g.font='11px Arial';g.fillStyle=nightMode?'#e7eaed':'#34393e'
+for(let i of drawn){let [x,y]=projected[i];if(!chosen3.has(i)||!inside(source[i],boundary))continue
+let str=source[i][3],width=g.measureText(str).width
+if(x+width+7>w||y<16||drawn.some(j=>j!==i&&projected[j][0]>x+2&&projected[j][0]<x+width+9&&projected[j][1]>y-17&&projected[j][1]<y))continue
+let keys=[];for(let u=Math.floor(x/10);u<=Math.ceil((x+width+5)/10);u++)for(let v=Math.floor((y-14)/8);v<=Math.floor((y-3)/8);v++)keys.push(u+','+v)
+if(keys.some(k=>used.has(k)))continue;keys.forEach(k=>used.add(k));g.fillText(str,x+5,y-4)}}
+if(focus!==null&&projected[focus]){
+let [x,y]=projected[focus];g.beginPath();g.arc(x,y,7,0,7);g.strokeStyle=nightMode?'#eee':'#16191b';g.lineWidth=2;g.stroke()
+let p=source[focus];$('tip3').textContent=p[3]+' · '+p[4]+'\nX '+num(p[1])+'   Y '+num(p[0])+'\nZ '+(Number.isFinite(p[2])?num(p[2])+' м':'відсутня')+(clickSet.length>1?' · '+(clickIndex+1)+' / '+clickSet.length:'')}
+$('tip3').hidden=focus===null
+let u=10**Math.floor(Math.log10(80/cam.k)),m=[5,2,1].map(f=>u*f).find(a=>a*cam.k<=80)||u
+let yy=h-17-(model&&visible3.color?42:0)
+g.beginPath();g.moveTo(14,yy-4);g.lineTo(14,yy);g.lineTo(14+m*cam.k,yy);g.lineTo(14+m*cam.k,yy-4);g.lineWidth=1;g.strokeStyle=nightMode?'#fff':'#111';g.stroke();g.fillStyle=g.strokeStyle;g.font='11px Arial';g.fillText(+m.toPrecision(4)+' м',14,yy-7)
+g.save();g.translate(w-25,30);g.rotate(-cam.az);g.beginPath();g.moveTo(0,-11);g.lineTo(-4,6);g.lineTo(0,3);g.lineTo(4,6);g.closePath();g.fill();g.restore();g.textAlign='center';g.fillText(cur.grid?'Пн':' +X',w-25,54);g.textAlign='left'}
+function inspect(x,y){if(model&&tool14&&!drafting16())return pick14(x,y);
+let set=drawn.filter(i=>Math.hypot(projected[i][0]-x,projected[i][1]-y)<12).sort((i,j)=>Math.hypot(projected[i][0]-x,projected[i][1]-y)-Math.hypot(projected[j][0]-x,projected[j][1]-y))
+if(drafting16())return pick16(set)
+if(mode==='pick'&&set.length){
+let toggle=i=>{if(chosen3.has(i))chosen3.delete(i);else chosen3.add(i);focus=i;clickSet=[];update()}
+if(set.length===1)return toggle(set[0])
+choices.replaceChildren();for(let i of set){let b=document.createElement('button');b.textContent=(chosen3.has(i)?'− ':'+ ')+source[i][3];b.onclick=()=>{near.close();toggle(i)};choices.append(b)}near.showModal();return}
+clickIndex=focus!==null&&set.length&&set.join()===clickSet.join()?(clickIndex+1)%set.length:0;clickSet=set;focus=set[clickIndex]??null;schedule()}
+function zoom3(x,y,f){let next=clamp3(cam.k*f,1e-7,1e6);f=next/cam.k;cam.k=next
+cam.dx+=(1-f)*(x-canvas.clientWidth/2-cam.dx);cam.dy+=(1-f)*(y-canvas.clientHeight/2-cam.dy);schedule()}
+canvas.onwheel=e=>{e.preventDefault();zoom3(e.offsetX,e.offsetY,Math.exp(clamp3(-e.deltaY*.002,-1,1)))}
+let start,skip
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);gestures.set(e.pointerId,e)
+if(gestures.size===1){start=e;skip=false}else{skip=true;$('box3').hidden=true}}
+canvas.onpointermove=e=>{
+let old=gestures.get(e.pointerId);if(!old)return
+gestures.set(e.pointerId,e);let dx=e.offsetX-old.offsetX,dy=e.offsetY-old.offsetY
+if(gestures.size>1){let q=[...gestures.values()].find(t=>t!==e),dist=p=>Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY)
+if(dist(old)>1&&dist(e)>1)zoom3(q.offsetX,q.offsetY,dist(e)/dist(old));return}
+if(skip)return
+if(mode==='add'||mode==='sub'){
+let el=$('box3');el.hidden=false;Object.assign(el.style,{left:Math.min(start.offsetX,e.offsetX)+'px',top:Math.min(start.offsetY,e.offsetY)+'px',width:Math.abs(start.offsetX-e.offsetX)+'px',height:Math.abs(start.offsetY-e.offsetY)+'px'});return}
+if(mode==='spin'){cam.az-=dx*.012;cam.tilt=clamp3(cam.tilt+dy*.009,0,1.56)}
+else{cam.dx+=dx;cam.dy+=dy}schedule()}
+canvas.onpointerup=e=>{
+gestures.delete(e.pointerId);$('box3').hidden=true
+if(skip||!start)return
+let x=e.offsetX,y=e.offsetY,u=start.offsetX,v=start.offsetY
+if(Math.hypot(x-u,y-v)<5)return inspect(x,y)
+if(mode==='add'||mode==='sub'){
+for(let i of drawn){let [a,b]=projected[i];if((a-u)*(a-x)<=0&&(b-v)*(b-y)<=0){if(mode==='add')chosen3.add(i);else chosen3.delete(i)}}focus=null;update()}}
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{gestures.delete(e.pointerId);$('box3').hidden=true}
+new ResizeObserver(()=>{if(terrainActive){let size=canvas.clientWidth+'x'+canvas.clientHeight;if(last3!==size)fit();last3=size;schedule()}}).observe(canvas)
+})()
+window.onresize=reset;back()
+</script></html>
+
+
+
+
+
+
+
+
+
+
+
